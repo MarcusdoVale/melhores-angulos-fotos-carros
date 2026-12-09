@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Melhores Ângulos para Fotos de Carros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#eceff1; --panel:#ffffff; --panel2:#f4f6f7; --ink:#13181d; --muted:#5b6771;
+        --line:#d3dade; --accent:#e4570d; --accent-ink:#ffffff; --accent-soft:#fdeee3;
+        --ok:#1d7a4f; --chip:#e2e7ea; --planta-bg:#18222b; --planta-line:#3d556b;
+        --planta-car:#f2f5f7; --planta-detail:#8fb0c9; --dot:#ff7a1a;
+        --shadow:0 10px 28px rgba(16,24,32,.10);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d1114; --panel:#161c21; --panel2:#1c242b; --ink:#edf1f4; --muted:#9aa7b1;
+          --line:#2b353e; --accent:#ff7a1a; --accent-soft:#3a2413; --ok:#4cc38a;
+          --chip:#232d35; --planta-bg:#101a22; --planta-line:#33506b;
+          --planta-car:#e8eef2; --planta-detail:#7ea6c4; --shadow:0 10px 28px rgba(0,0,0,.4);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.45}
+      .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+      h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0}
+      /* ---------- intro / busca ---------- */
+      .intro{padding:10px 0 4px}
+      .intro .lojas{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+      .intro h1{font-size:clamp(2rem,6vw,3.1rem);line-height:.98;font-weight:700;margin:6px 0 8px}
+      .intro p{margin:0;color:var(--muted);max-width:62ch;font-size:1.02rem}
+      .searchbar{margin:18px 0 10px;display:flex;gap:10px;flex-wrap:wrap}
+      .searchbar .field{flex:1 1 260px;position:relative}
+      .searchbar input[type="search"]{width:100%;padding:12px 14px 12px 42px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:1.05rem}
+      .searchbar input[type="search"]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+      .searchbar .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;display:flex}
+      .seg{display:flex;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+      .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:10px 16px;cursor:pointer;min-height:2.75rem}
+      .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+      .chip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;min-height:2.5rem}
+      .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+      .count{color:var(--muted);font-size:.92rem;margin:10px 2px 0}
+      /* ---------- layout ---------- */
+      .layout{display:grid;grid-template-columns:320px 1fr;gap:18px;margin-top:14px;align-items:start}
+      @media (max-width:860px){ .layout{grid-template-columns:1fr} }
+      /* ---------- lista de modelos ---------- */
+      .model-list{display:flex;flex-direction:column;gap:8px}
+      @media (max-width:860px){
+        .model-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .model-btn .mb-name{font-size:1.12rem}
+        .model-btn .mb-meta{font-size:.78rem}
+        .model-btn{padding:10px 11px}
+      }
+      @media (max-width:380px){ .model-list{grid-template-columns:1fr} }
+      .model-btn{text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;width:100%}
+      .model-btn:hover{border-color:var(--accent)}
+      .model-btn[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--shadow)}
+      .model-btn .mb-brand{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+      .model-btn .mb-name{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;font-weight:600;text-transform:uppercase;line-height:1.05;display:block;margin:2px 0}
+      .model-btn .mb-meta{font-size:.85rem;color:var(--muted);display:block}
+      .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+      .tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--chip);border-radius:6px;padding:3px 8px;color:var(--ink)}
+      .tag.store{background:var(--ink);color:var(--bg)}
+      .empty{border:1.5px dashed var(--line);border-radius:14px;padding:20px;color:var(--muted);background:var(--panel)}
+      /* ---------- detalhe ---------- */
+      .detail{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+      .detail-head{padding:20px 22px 6px}
+      .detail-head .brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-size:.85rem}
+      .detail-head h2{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1;font-weight:700}
+      .detail-head .ver{color:var(--muted);margin-top:4px;font-size:1rem}
+      .sig{margin:14px 22px 0;background:var(--panel2);border-radius:12px;padding:12px 14px;font-size:.98rem}
+      .sig strong{color:var(--accent)}
+      .detail-grid{display:grid;grid-template-columns:340px 1fr;gap:6px;padding:8px 14px 6px}
+      @media (max-width:980px){ .detail-grid{grid-template-columns:1fr} }
+      /* planta */
+      .planta-box{padding:8px}
+      .planta-box h3{font-size:1.05rem;color:var(--muted);margin:4px 6px 8px}
+      .planta{background:var(--planta-bg);border-radius:14px;padding:10px}
+      .planta svg{width:100%;height:auto;display:block}
+      .planta-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      .planta-legend button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;padding:7px 11px;cursor:pointer;min-height:2.4rem}
+      .planta-legend button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      .planta-note{font-size:.85rem;color:var(--muted);margin:10px 6px 0}
+      /* ângulos */
+      .angles{padding:8px}
+      .angles h3{font-size:1.05rem;color:var(--muted);margin:4px 6px 10px}
+      .angle{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:var(--panel)}
+      .angle.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+      .angle-top{display:flex;gap:12px;align-items:flex-start}
+      .angle-num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.25rem}
+      .angle.active .angle-num{background:var(--accent);color:#fff}
+      .angle h4{font-family:"Barlow Condensed",sans-serif;font-size:1.3rem;text-transform:uppercase;margin:0;line-height:1.05}
+      .angle .pos{color:var(--accent);font-weight:700;font-size:.9rem}
+      .angle p{margin:8px 0 0;font-size:.97rem}
+      .angle p b{font-weight:700}
+      .angle .why{color:var(--ink)}
+      .angle .how{color:var(--muted)}
+      .angle .warn{background:var(--accent-soft);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:.9rem}
+      .angle .map{background:var(--panel2);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:.93rem}
+      .angle .map .map-title{display:block;font-weight:700;color:var(--accent);margin-bottom:6px}
+      .angle .map ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+      .angle .map li{display:flex;gap:8px;align-items:baseline}
+      .angle .map .mi{flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.05rem;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 7px;line-height:1.3}
+      /* reel + checklist */
+      .reel{margin:6px 22px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:16px 18px}
+      .reel h3{font-size:1.15rem;color:var(--dot)}
+      .reel p{margin:6px 0 0;font-size:.97rem}
+      .check{padding:18px 22px 22px}
+      .check h3{font-size:1.3rem}
+      .check .sub{color:var(--muted);font-size:.92rem;margin:4px 0 12px}
+      .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      @media (max-width:640px){ .check-grid{grid-template-columns:1fr} }
+      .shot{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px 10px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);width:100%;min-height:3rem}
+      .shot .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.1rem;color:var(--muted);flex:0 0 22px;text-align:center}
+      .shot .lbl{flex:1;font-size:.94rem;font-weight:500}
+      .shot .st{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+      .shot.done{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 12%, var(--panel))}
+      .shot.done .st{color:var(--ok)}
+      .check-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+      .btn{border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:2.9rem}
+      .btn.primary{background:var(--accent);color:#fff}
+      .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+      .progress{font-weight:700;color:var(--muted);align-self:center}
+      /* ---------- manual + regras ---------- */
+      .section{margin-top:26px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:22px}
+      .section h2{font-size:1.7rem;line-height:1}
+      .section .lead{color:var(--muted);margin:6px 0 16px;max-width:65ch}
+      .manual-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px}
+      @media (max-width:860px){ .manual-form{grid-template-columns:1fr} }
+      .manual-form label{font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+      .manual-form input,.manual-form select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+      .manual-form .align-end{display:flex;align-items:flex-end}
+      .rules{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+      @media (max-width:700px){ .rules{grid-template-columns:1fr} }
+      .rule{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+      .rule .rn{font-family:"Barlow Condensed",sans-serif;font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1;flex:0 0 30px}
+      .rule h3{font-size:1.12rem}
+      .rule p{margin:3px 0 0;color:var(--muted);font-size:.94rem}
+      footer{margin-top:26px;color:var(--muted);font-size:.88rem;line-height:1.6}
+      footer a{color:var(--accent);font-weight:600}
+      .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 18px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:92vw;text-align:center}
+      .toast.show{opacity:1}
+      /* ---------- câmera com marca d'água ---------- */
+      .cam-stage{position:relative;border-radius:14px;overflow:hidden;background:#0c1116;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+      .cam-stage video{width:100%;height:100%;object-fit:cover;display:block}
+      .cam-empty{color:#9aa7b1;text-align:center;padding:24px;font-size:.95rem;max-width:42ch}
+      .wm-overlay{position:absolute;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.65);display:flex;align-items:center;gap:.45em;font-size:clamp(1.05rem,4.5vw,1.8rem);pointer-events:none;line-height:1;white-space:nowrap}
+      .wm-overlay::before{content:"";width:.2em;height:1em;background:var(--accent);flex:0 0 auto}
+      .wm-overlay.pos-br{right:14px;bottom:12px}
+      .wm-overlay.pos-bl{left:14px;bottom:12px}
+      .wm-overlay.pos-bc{left:50%;transform:translateX(-50%);bottom:12px}
+      .wm-overlay.pos-tr{right:14px;top:12px}
+      .cam-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+      @media (max-width:860px){ .cam-controls{grid-template-columns:1fr} }
+      .cam-controls label{font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+      .cam-controls input[type="text"],.cam-controls select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+      .cam-controls input[type="range"]{width:100%;accent-color:var(--accent)}
+      .wm-presets{display:flex;gap:6px;margin-top:8px}
+      .wm-preset{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;cursor:pointer;min-height:2.2rem}
+      .cam-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+      .btn-file{display:inline-flex;align-items:center;cursor:pointer}
+      .btn[disabled]{opacity:.45;cursor:not-allowed}
+      .cam-msg{color:var(--muted);font-size:.93rem;margin:12px 0 0;min-height:1.2em}
+      .wm-shots{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+      .wm-shot{width:160px}
+      .wm-shot img{width:100%;border-radius:10px;display:block;border:1.5px solid var(--line)}
+      .wm-shot a{display:block;text-align:center;margin-top:6px;font-weight:700;color:var(--accent);font-size:.92rem}
+      .cam-stage video{transform-origin:center center}
+      .recuo-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+      .recuo-label{font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+      .recuo-toggle{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;min-height:2.5rem}
+      .recuo-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+      .zoom-val{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.3rem;min-width:3.4ch;text-align:center}
+      .zoom-note{color:var(--muted);font-size:.88rem;margin:8px 0 0}
+      /* disparador circular sobre a prévia */
+      .shutter{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:rgba(12,17,22,.35);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+      .shutter-core{width:60px;height:60px;border-radius:50%;background:var(--accent);display:block;transition:transform .08s ease}
+      .shutter:active .shutter-core{transform:scale(.86)}
+      /* revisão da foto tirada */
+      .review{margin-top:16px;border:1.5px solid var(--accent);border-radius:14px;padding:16px;background:var(--panel2)}
+      .review h3{font-size:1.3rem;margin-bottom:10px}
+      .review img{width:100%;border-radius:10px;display:block;border:1.5px solid var(--line)}
+      .review-warn{margin:12px 0 0;background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+      .review-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+      .review-actions .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+      .review-check{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+      .review-check label{font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+      .review-check-row{display:flex;gap:10px;flex-wrap:wrap}
+      .review-check-row select{flex:1 1 240px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+      /* ---------- vídeo guiado ---------- */
+      .vid-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+      @media (max-width:700px){ .vid-steps{grid-template-columns:1fr} }
+      .vid-steps li{background:var(--panel2);border-radius:12px;padding:12px 14px;font-size:.95rem}
+      .vid-steps li b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+      .vid-takes{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+      .vid-take{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+      .vid-take .tn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.1rem}
+      .vid-take[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+      .vid-take[aria-pressed="true"] .tn{background:var(--accent);color:#fff}
+      .vid-take .tt{flex:1}
+      .vid-take .tt b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;text-transform:uppercase;line-height:1.05}
+      .vid-take .tt span{font-size:.88rem;color:var(--muted)}
+      .vid-take .td{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.2rem;color:var(--accent)}
+      .vid-pos{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:1.02rem}
+      .vid-pos b{color:var(--dot);text-transform:uppercase;font-family:"Barlow Condensed",sans-serif;letter-spacing:.03em}
+      .vid-stage{position:relative;border-radius:14px;overflow:hidden;background:#0c1116;max-width:380px;margin:0 auto;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center}
+      .vid-stage canvas{width:100%;height:100%;display:block}
+      .vid-stage video.feed{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+      .vid-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa7b1;text-align:center;padding:24px;font-size:.95rem}
+      .vid-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:7rem;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.7);pointer-events:none}
+      .vid-recind{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.88rem;display:flex;gap:7px;align-items:center}
+      .vid-recind .dot{width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:vidblink 1s infinite}
+      @keyframes vidblink{50%{opacity:.25}}
+      @media (prefers-reduced-motion: reduce){ .vid-recind .dot{animation:none} }
+      .rec-btn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:82px;height:82px;border-radius:50%;border:4px solid #fff;background:rgba(12,17,22,.35);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+      .rec-btn .rec-core{width:62px;height:62px;border-radius:50%;background:#e02b20;display:block;transition:all .12s ease}
+      .rec-btn.recording .rec-core{border-radius:14px;transform:scale(.72)}
+      .vid-progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;max-width:380px;margin:12px auto 0}
+      .vid-progress i{display:block;height:100%;width:0;background:var(--accent)}
+      .vseg{display:flex;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+      .vseg button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:10px 14px;cursor:pointer;min-height:2.75rem;flex:1 1 auto}
+      .vseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+      .vid-review{margin-top:16px;border:1.5px solid var(--accent);border-radius:14px;padding:16px;background:var(--panel2)}
+      .vid-review h3{font-size:1.3rem;margin-bottom:10px}
+      .vid-review video{width:100%;max-width:380px;margin:0 auto;border-radius:10px;display:block;background:#000}
+      /* ---------- nível (bolha / horizonte) ---------- */
+      .level-overlay{position:absolute;inset:0;pointer-events:none;z-index:4;display:none;align-items:center;justify-content:center}
+      .level-overlay.on{display:flex}
+      .level-ref{position:absolute;width:74%;max-width:520px;height:0;border-top:2px dashed rgba(255,255,255,.55)}
+      .level-line{position:absolute;width:74%;max-width:520px;height:3px;background:#fff;border-radius:99px;box-shadow:0 1px 8px rgba(0,0,0,.65);transform-origin:center center}
+      .level-overlay.is-level .level-line{background:var(--ok)}
+      .level-center{position:relative;width:58px;height:58px;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(0,0,0,.28);box-shadow:0 2px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+      .level-center::before,.level-center::after{content:"";position:absolute;background:rgba(255,255,255,.55)}
+      .level-center::before{width:100%;height:1px}
+      .level-center::after{width:1px;height:100%}
+      .level-bubble{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #fff;position:relative;z-index:1;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+      .level-overlay.is-level .level-bubble{background:var(--ok)}
+      .level-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.64);color:#fff;padding:6px 13px;border-radius:999px;font-weight:700;font-size:.88rem;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+      .level-overlay.is-level .level-badge{background:var(--ok)}
+      .level-readout{font-weight:700;color:var(--muted);font-size:.95rem}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="intro">
+        <div class="lojas">Estoque Brakkar Motors + WebCar · Patos de Minas</div>
+        <h1>Qual carro você vai fotografar?</h1>
+        <p>Escolha a marca e o modelo do estoque. O guia mostra a planta do carro com a posição de cada foto, a ordem de captura para o anúncio e o que valorizar naquele modelo específico — frente, lateral, traseira, detalhes e interior.</p>
+      </header>
+
+      <div class="searchbar">
+        <div class="field">
+          <span class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+          <input type="search" id="q" placeholder="Buscar: Tiggo, Toro, Compass, Hilux…" aria-label="Buscar modelo" />
+        </div>
+        <div class="seg" role="group" aria-label="Filtrar por loja">
+          <button type="button" data-store="all" aria-pressed="true">Todas</button>
+          <button type="button" data-store="Brakkar" aria-pressed="false">Brakkar</button>
+          <button type="button" data-store="WebCar" aria-pressed="false">WebCar</button>
+        </div>
+      </div>
+      <div class="chips" id="brandChips" role="group" aria-label="Filtrar por marca"></div>
+      <div class="chips" id="bodyChips" role="group" aria-label="Filtrar por carroceria"></div>
+      <p class="count" id="count"></p>
+
+      <div class="layout">
+        <aside class="model-list" id="modelList" aria-label="Modelos do estoque"></aside>
+        <main class="detail" id="detail" aria-live="polite"></main>
+      </div>
+
+      <section class="section" aria-labelledby="camTitle">
+        <h2 id="camTitle">Câmera com marca d'água da loja</h2>
+        <p class="lead">Abra a câmera aqui mesmo, enquadre o carro seguindo a planta do modelo e tire a foto: a marca d'água sai queimada na imagem, pronta para o anúncio. Se a câmera não for liberada, aplique a mesma marca numa foto que você já tirou.</p>
+        <div class="cam-stage" id="camStage">
+          <video id="camVideo" autoplay playsinline muted style="display:none"></video>
+          <div class="cam-empty" id="camEmpty">Toque em “Abrir câmera” para começar. A prévia mostra exatamente como a marca vai sair na foto.</div>
+          <div class="wm-overlay pos-br" id="wmOverlay">Brakkar Motors</div>
+          <div class="level-overlay" id="levelPhoto" aria-hidden="true">
+            <div class="level-ref"></div>
+            <div class="level-line"></div>
+            <div class="level-center"><div class="level-bubble"></div></div>
+            <div class="level-badge">Nível — aguardando sensor</div>
+          </div>
+          <button type="button" class="shutter" id="shutter" aria-label="Tirar foto"><span class="shutter-core"></span></button>
+        </div>
+        <div class="cam-controls">
+          <div>
+            <label for="wmText">Texto da marca d'água</label>
+            <input type="text" id="wmText" value="Brakkar Motors" autocomplete="off" />
+            <div class="wm-presets">
+              <button type="button" class="wm-preset" data-wm="Brakkar Motors">Brakkar Motors</button>
+              <button type="button" class="wm-preset" data-wm="WebCar">WebCar</button>
+            </div>
+          </div>
+          <div>
+            <label for="wmPos">Posição na foto</label>
+            <select id="wmPos">
+              <option value="br" selected>Canto inferior direito</option>
+              <option value="bl">Canto inferior esquerdo</option>
+              <option value="bc">Centro inferior</option>
+              <option value="tr">Canto superior direito</option>
+            </select>
+          </div>
+          <div>
+            <label for="wmOpacity">Intensidade da marca</label>
+            <input type="range" id="wmOpacity" min="25" max="100" value="85" aria-label="Intensidade da marca d'água" />
+          </div>
+        </div>
+        <div class="recuo-row">
+          <span class="recuo-label">Zoom automático natural</span>
+          <span class="zoom-val" id="zoomVal">1,0x</span>
+          <button type="button" class="recuo-toggle" id="recuoToggle" aria-pressed="true">Ligado</button>
+        </div>
+        <div class="recuo-row">
+          <span class="recuo-label">Direção do movimento</span>
+          <div class="seg" role="group" aria-label="Direção do zoom automático">
+            <button type="button" id="dirOut" aria-pressed="true">Abrir: detalhe → carro inteiro</button>
+            <button type="button" id="dirIn" aria-pressed="false">Fechar: carro inteiro → detalhe</button>
+          </div>
+        </div>
+        <div class="recuo-row">
+          <span class="recuo-label">Nível na câmera</span>
+          <button type="button" class="recuo-toggle level-toggle" aria-pressed="true">Ligado</button>
+          <button type="button" class="btn ghost level-perm" hidden>Permitir sensor de nível</button>
+          <span class="level-readout" role="status">Abra a câmera e incline o celular até a linha ficar verde.</span>
+        </div>
+        <p class="zoom-note">O nível aparece em cima da prévia: a linha branca é o horizonte de verdade e a linha tracejada é a referência da tela. Incline o celular devagar até as duas alinharem, a bolha ficar no centro do círculo e o aviso virar <strong>“Nivelado”</strong> em verde — aí a foto sai reta, sem carro torto. O nível é só um guia na tela: ele <strong>não</strong> sai queimado na foto nem no vídeo. No iPhone, toque em “Permitir sensor de nível” uma vez para liberar a inclinação.</p>
+        <div class="cam-controls" style="margin-top:14px">
+          <div>
+            <label for="photoZoomMin">Zoom mínimo — mais aberto · <span id="photoZoomMinVal">1,0x</span></label>
+            <input type="range" id="photoZoomMin" min="1" max="3" step="0.1" value="1" aria-label="Zoom mínimo da foto" />
+          </div>
+          <div>
+            <label for="photoZoomMax">Zoom máximo — mais fechado · <span id="photoZoomMaxVal">2,6x</span></label>
+            <input type="range" id="photoZoomMax" min="1.5" max="6" step="0.1" value="2.6" aria-label="Zoom máximo da foto" />
+          </div>
+          <div>
+            <label>Como fica o movimento</label>
+            <p class="zoom-note" id="photoZoomSummary" style="margin:0">Vai de 2,6x até 1,0x — começa no detalhe e abre até o carro inteiro.</p>
+          </div>
+        </div>
+        <p class="zoom-note">Você escolhe só os limites aqui em cima — mínimo e máximo — e o movimento continua sozinho, devagar e sem pulo. Em “Abrir”, o quadro começa no zoom máximo e recua até o mínimo. Em “Fechar”, é o contrário: começa no mínimo e fecha até o máximo. Posicionou o celular de novo? Toque na prévia e o movimento se repete entre os limites que você colocou. Quando o celular libera a lente de zoom, o movimento usa a lente de verdade (limitada ao máximo da lente); quando não libera, é digital. A foto sai com o enquadramento do momento em que você tocar no botão.</p>
+        <div class="cam-actions">
+          <button type="button" class="btn primary" id="camStart">Abrir câmera</button>
+          <button type="button" class="btn ghost" id="camStop" disabled>Fechar câmera</button>
+          <label class="btn ghost btn-file" for="wmFile">Aplicar numa foto pronta</label>
+          <input type="file" id="wmFile" accept="image/*" multiple hidden />
+        </div>
+        <p class="cam-msg" id="camMsg" role="status"></p>
+        <div class="review" id="review" hidden>
+          <h3>Foto tirada — revise antes de sair da página</h3>
+          <img id="reviewImg" alt="Foto capturada, já com a marca d'água da loja" />
+          <p class="review-warn"><strong>Atenção:</strong> esta foto fica <strong>só nesta página</strong> — ela não vai sozinha para a galeria do celular. Baixe ou compartilhe agora: se você fechar ou recarregar a página antes disso, a foto some.</p>
+          <div class="review-actions">
+            <a class="btn primary" id="reviewDownload" href="#" download>Baixar foto</a>
+            <button type="button" class="btn ghost" id="reviewShare">Compartilhar</button>
+            <button type="button" class="btn ghost" id="reviewAgain">Tirar outra</button>
+          </div>
+          <div class="review-check">
+            <label for="reviewShot">Marcar esta foto no checklist do modelo atual</label>
+            <div class="review-check-row">
+              <select id="reviewShot"></select>
+              <button type="button" class="btn primary" id="reviewMark">Marcar como feita</button>
+            </div>
+          </div>
+        </div>
+        <div class="wm-shots" id="wmShots" aria-label="Fotos com marca d'água prontas para baixar"></div>
+      </section>
+
+      <section class="section" aria-labelledby="vidTitle">
+        <h2 id="vidTitle">Vídeo guiado — você posiciona, o app faz o resto</h2>
+        <p class="lead">É vídeo, não foto. Você só posiciona o celular onde o app mandar e aperta o play: o zoom automático e a música acontecem sozinhos durante a gravação, e o vídeo já sai pronto, na vertical (9:16), com a marca d'água da loja.</p>
+        <ol class="vid-steps">
+          <li><b>1 · Posicione</b>Escolha a tomada abaixo e coloque o celular exatamente onde a instrução mandar.</li>
+          <li><b>2 · Aperte o play</b>Botão vermelho grande, embaixo da prévia. Tem contagem de 3 segundos pra você sair do caminho.</li>
+          <li><b>3 · O app faz sozinho</b>Zoom abre ou fecha devagar (ou fica fixo, se você tirar o zoom) e a música entra junto, já gravada no vídeo.</li>
+        </ol>
+        <div class="vid-takes" id="vidTakes" aria-label="Tomadas do vídeo"></div>
+        <div class="vid-pos" id="vidPos" role="status"></div>
+        <div class="vid-stage" id="vidStage">
+          <canvas id="vidCanvas" width="720" height="1280"></canvas>
+          <video id="vidVideo" class="feed" autoplay playsinline muted></video>
+          <div class="vid-empty" id="vidEmpty">Toque em “Abrir câmera do vídeo” para começar. A prévia já mostra o enquadramento vertical do reel.</div>
+          <div class="vid-count" id="vidCount" hidden>3</div>
+          <div class="vid-recind" id="vidRecInd" hidden><span class="dot"></span>REC <span id="vidTimer">0,0s</span></div>
+          <div class="level-overlay" id="levelVid" aria-hidden="true">
+            <div class="level-ref"></div>
+            <div class="level-line"></div>
+            <div class="level-center"><div class="level-bubble"></div></div>
+            <div class="level-badge">Nível — aguardando sensor</div>
+          </div>
+          <button type="button" class="rec-btn" id="vidRec" aria-label="Gravar vídeo"><span class="rec-core"></span></button>
+        </div>
+        <div class="vid-progress" aria-hidden="true"><i id="vidBar"></i></div>
+        <div class="recuo-row" style="max-width:380px;margin-left:auto;margin-right:auto;justify-content:center">
+          <span class="recuo-label">Nível no vídeo</span>
+          <button type="button" class="recuo-toggle level-toggle" aria-pressed="true">Ligado</button>
+          <button type="button" class="btn ghost level-perm" hidden>Permitir sensor de nível</button>
+          <span class="level-readout" role="status">Nivele antes de apertar o play.</span>
+        </div>
+        <p class="zoom-note" style="max-width:380px;margin-left:auto;margin-right:auto;text-align:center">Confira o nível na prévia antes de gravar: linha alinhada, bolha no centro e aviso verde de “Nivelado” = vídeo reto. O guia do nível não aparece no vídeo gravado.</p>
+        <div class="cam-controls">
+          <div>
+            <label>Zoom durante o vídeo</label>
+            <div class="vseg" role="group" aria-label="Zoom do vídeo">
+              <button type="button" id="vzOff" aria-pressed="false">Sem zoom</button>
+              <button type="button" id="vzOut" aria-pressed="true">Automático: abrir</button>
+              <button type="button" id="vzIn" aria-pressed="false">Automático: fechar</button>
+            </div>
+          </div>
+          <div>
+            <label>Música do vídeo</label>
+            <div class="recuo-row" style="margin-top:0">
+              <button type="button" class="recuo-toggle" id="vidMusicToggle" aria-pressed="true">Música ligada</button>
+            </div>
+            <p class="zoom-note" style="margin-top:6px">A música toca na gravação e já sai dentro do vídeo — não precisa editar depois.</p>
+          </div>
+          <div>
+            <label for="vidTrack">Estilo da música</label>
+            <select id="vidTrack">
+              <option value="neon" selected>Pulso eletrônico — anúncio rápido</option>
+              <option value="urbana">Batida urbana — mais pesada</option>
+              <option value="suave">Premium suave — carro de luxo</option>
+            </select>
+          </div>
+        </div>
+        <div class="cam-controls">
+          <div>
+            <label for="vidZoomMin">Zoom mínimo — mais aberto · <span id="vidZoomMinVal">1,0x</span></label>
+            <input type="range" id="vidZoomMin" min="1" max="3" step="0.1" value="1" aria-label="Zoom mínimo do vídeo" />
+            <p class="zoom-note" style="margin-top:6px">É o ponto mais aberto do vídeo: onde o carro aparece inteiro.</p>
+          </div>
+          <div>
+            <label for="vidZoomMax">Zoom máximo — mais fechado · <span id="vidZoomMaxVal">2,4x</span></label>
+            <input type="range" id="vidZoomMax" min="1.5" max="6" step="0.1" value="2.4" aria-label="Zoom máximo do vídeo" />
+            <p class="zoom-note" style="margin-top:6px">É o ponto mais fechado, no detalhe. Quanto maior, mais perto ele chega.</p>
+          </div>
+          <div>
+            <label>Como fica nesta tomada</label>
+            <p class="zoom-note" id="vidZoomSummary" style="margin:0">Automático: abrir — vai de 2,4x até 1,0x durante a gravação, sozinho.</p>
+          </div>
+        </div>
+        <div class="cam-actions">
+          <button type="button" class="btn primary" id="vidStart">Abrir câmera do vídeo</button>
+          <button type="button" class="btn ghost" id="vidStop" disabled>Fechar câmera</button>
+        </div>
+        <p class="cam-msg" id="vidMsg" role="status"></p>
+        <div class="vid-review" id="vidReview" hidden>
+          <h3>Vídeo pronto — revise antes de sair da página</h3>
+          <video id="vidPlayer" controls playsinline></video>
+          <p class="review-warn"><strong>Atenção:</strong> o vídeo fica <strong>só nesta página</strong> — ele não vai sozinho para a galeria do celular. Baixe ou compartilhe agora: se fechar ou recarregar a página antes disso, o vídeo some.</p>
+          <div class="review-actions">
+            <button type="button" class="btn primary" id="vidDownload">Baixar vídeo</button>
+            <p class="cam-msg" id="vidSaveMsg" role="status" style="margin:0;flex:1 1 100%"></p>
+            <button type="button" class="btn ghost" id="vidShare">Compartilhar</button>
+            <button type="button" class="btn ghost" id="vidAgain">Gravar de novo</button>
+            <button type="button" class="btn ghost" id="vidNext">Próxima tomada</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="manualTitle">
+        <h2 id="manualTitle">Não achou o modelo?</h2>
+        <p class="lead">O estoque gira toda semana. Digite qualquer marca e modelo — o guia é montado na hora pela carroceria do carro, com os mesmos ângulos, alturas e ordem de anúncio.</p>
+        <form class="manual-form" id="manualForm">
+          <div><label for="mBrand">Marca</label><input id="mBrand" required placeholder="Ex.: Nissan" autocomplete="off" /></div>
+          <div><label for="mModel">Modelo</label><input id="mModel" required placeholder="Ex.: Kicks Exclusive" autocomplete="off" /></div>
+          <div><label for="mBody">Carroceria</label>
+            <select id="mBody">
+              <option value="suv">SUV / Crossover</option>
+              <option value="picape">Picape</option>
+              <option value="sedan">Sedan</option>
+              <option value="hatch">Hatch</option>
+              <option value="coupe">Coupé / Esportivo</option>
+            </select>
+          </div>
+          <div class="align-end"><button class="btn primary" type="submit">Montar guia</button></div>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="rulesTitle">
+        <h2 id="rulesTitle">Regras que valem para todo carro</h2>
+        <p class="lead">Antes do modelo, o básico que separa foto de anúncio de foto que vende:</p>
+        <div class="rules">
+          <div class="rule"><div class="rn">1</div><div><h3>Roda virada para a câmera</h3><p>Na frente 3/4, vire o volante para a roda dianteira mostrar a face (aro) para a lente, nunca o pneu de frente. Roda reta ou virada ao contrário mata a foto de capa.</p></div></div>
+          <div class="rule"><div class="rn">2</div><div><h3>Altura do quadril, não do olho</h3><p>Agache: câmera entre 80 cm e 1 m do chão deixa qualquer carro mais imponente. Foto de cima achata SUV e picape; foto de baixo demais distorce o para-choque.</p></div></div>
+          <div class="rule"><div class="rn">3</div><div><h3>Zoom, não chegue perto</h3><p>Afaste-se e use 2x do celular. Perto demais com a lente aberta, a frente incha e a traseira some — é o erro nº 1 em foto de carro com celular.</p></div></div>
+          <div class="rule"><div class="rn">4</div><div><h3>Luz de manhã ou fim de tarde</h3><p>Sol do meio-dia estoura o teto e esconde a lateral na sombra. Dentro da loja, encoste o carro onde a luz do teto desenha a linha do ombro, sem reflexo de placa ou luminária no capô.</p></div></div>
+          <div class="rule"><div class="rn">5</div><div><h3>Fundo limpo e carro gigante</h3><p>O carro tem que ocupar 80–90% do quadro. Tire cone, placa de preço no vidro, outro carro colado e lixo do fundo. Fundo poluído derruba o clique no anúncio.</p></div></div>
+          <div class="rule"><div class="rn">6</div><div><h3>Vidros e faróis contam história</h3><p>Vidros todos na mesma posição (fechados), faróis ligados só na foto de capa e nos detalhes. Espelho aberto, antena no lugar e placa da loja reta.</p></div></div>
+        </div>
+      </section>
+
+      <footer>
+        Modelos levantados do estoque anunciado pelas lojas em 09/12/2026 — o estoque gira, então confirme a disponibilidade no dia da foto:
+        <a href="https://www.brakkarmotors.com.br/" target="_blank" rel="noopener">brakkarmotors.com.br</a> ·
+        <a href="https://webcarmg.com.br/" target="_blank" rel="noopener">webcarmg.com.br</a>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ DADOS — estoque Brakkar + WebCar (dez/2026) ============ */
+var BODY = {
+  suv:   {label:"SUV", planta:"suv"},
+  picape:{label:"Picape", planta:"picape"},
+  sedan: {label:"Sedan", planta:"sedan"},
+  hatch: {label:"Hatch", planta:"hatch"},
+  coupe: {label:"Esportivo", planta:"coupe"}
+};
+/* campos: b=marca n=modelo v=versão/ano lojas carroceria sig=assinatura de design
+   det=detalhe exterior forte int=interior forte tras=traseira forte erro=erro comum */
+var MODELS = [
+{b:"CAOA Chery",n:"Tiggo 7 Pro Max Drive",v:"1.6 Turbo · 2024 a 2026",lojas:["Brakkar","WebCar"],body:"suv",sig:"grade diamante cromada, teto panorâmico e painel de telas duplas",det:"a grade diamante com o logo central e o farol LED afilado — feche bem o quadro nela",int:"o teto panorâmico aberto e as duas telas (painel + multimídia) acesas na mesma foto",tras:"a régua de LED que atravessa a traseira inteira, com o nome Tiggo embaixo",erro:"fotografar com o teto fechado e as telas apagadas — é justamente o luxo dele que some"},
+{b:"CAOA Chery",n:"Tiggo 8 Pro",v:"1.6 Turbo · 7 lugares · 2022 a 2025",lojas:["Brakkar","WebCar"],body:"suv",sig:"porte de SUV grande, grade imponente e terceira fileira de bancos",det:"a grade larga cromada e a roda grande — foto baixa valoriza o porte",int:"a terceira fileira montada e depois rebatida: as duas fotos provam os 7 lugares e o porta-malas gigante",tras:"a traseira reta e alta com a régua de LED — foto reta mostra a largura",erro:"esquecer a foto dos 7 lugares: quem procura Tiggo 8 está comprando espaço"},
+{b:"CAOA Chery",n:"Tiggo 5X",v:"1.5 Turbo · 2026/2027",lojas:["WebCar"],body:"suv",sig:"SUV compacto de linhas jovens, teto flutuante e tela grande",det:"a coluna traseira com teto flutuante e o farol LED em formato afilado",int:"a tela central grande acesa e o acabamento em dois tons",tras:"a lanterna atravessada e o spoiler do teto",erro:"tratar como SUV grande: nele, ângulo mais fechado e dinâmico combina mais que foto distante"},
+{b:"Fiat",n:"Toro Volcano",v:"1.3 Turbo 270 e 2.0 Diesel 4x4 · 2018 a 2025",lojas:["Brakkar","WebCar"],body:"picape",sig:"frente com DRL de LED dividido, caçamba com tampa bipartida e porte de SUV",det:"o conjunto ótico dividido (DRL em cima, farol embaixo) e a roda da versão Volcano",int:"o painel digital e a central multimídia vertical nas versões novas",tras:"a tampa da caçamba abrindo nos dois sentidos (para o lado e para baixo) — mostre os dois",erro:"fotografar a caçamba fechada e suja: na Toro, a tampa bipartida é argumento de venda"},
+{b:"RAM",n:"Rampage",v:"2.0 Hurricane R/T e 2.2 Diesel Laramie · 2024/2025",lojas:["WebCar"],body:"picape",sig:"grade RAM gigante, porte americano e caçamba com tampa elétrica nas top",det:"a grade com o nome RAM em letras enormes — close frontal baixo",int:"o painel digital + multimídia grande e os bancos da versão (R/T esportivo ou Laramie luxo)",tras:"as lanternas com assinatura em LED e o nome Rampage estampado na tampa",erro:"foto de capa alta demais: a Rampage precisa de câmera baixa para parecer a picape parruda que é"},
+{b:"RAM",n:"3500 Longhorn",v:"6.7 Turbo Diesel · 2024",lojas:["WebCar"],body:"picape",sig:"a maior picape do estoque: grade cromada enorme e interior de couro premium",det:"a grade cromada e os espelhos grandes de reboque",int:"o couro Longhorn com madeira de verdade e a tela vertical gigante",tras:"a caçamba longa com o degrau e as lanternas verticais",erro:"tentar caber ela num quadro só de perto — afaste-se muito e use a lateral para mostrar o tamanho"},
+{b:"Toyota",n:"Hilux SRX",v:"2.8 Diesel 4x4 · 2018/2019",lojas:["WebCar"],body:"picape",sig:"grade trapezoidal larga, caçamba de trabalho e fama de indestrutível",det:"a grade com a barra cromada e o farol com projetor",int:"o painel com a tela central e o seletor 4x4 — foto do botão de tração vende a proposta dela",tras:"a caçamba aberta e limpa com o protetor — comprador de Hilux olha a caçamba primeiro",erro:"esconder a caçamba: em Hilux usada, caçamba conservada é meio anúncio"},
+{b:"Chevrolet",n:"S10 LTZ",v:"2.8 Turbo Diesel · 2024/2025",lojas:["WebCar"],body:"picape",sig:"frente alta com grade dividida e caçamba com tampa marítima",det:"a grade com a barra da gravata Chevrolet e o DRL de LED",int:"o painel com multimídia grande e o acabamento da LTZ",tras:"a caçamba com tampa aberta e o santo-antônio, se tiver",erro:"deixar a tampa marítima enrolada de qualquer jeito na foto da caçamba"},
+{b:"Volkswagen",n:"Amarok V6 Extreme",v:"3.0 V6 Diesel · 2024/2025",lojas:["WebCar"],body:"picape",sig:"a picape média mais forte do país: frente reta, larga e rodas da Extreme",det:"o emblema V6 na lateral/grade — close nele, é o diferencial do carro",int:"os bancos da Extreme e o painel com o seletor de tração integral",tras:"a caçamba larga — a maior da categoria — aberta e vazia",erro:"não fotografar o emblema V6: sem ele, ela vira 'mais uma Amarok' no anúncio"},
+{b:"Ford",n:"Ranger XL",v:"2.0 Diesel · 2023/2024",lojas:["WebCar"],body:"picape",sig:"frente com farol em C, grade forte e caçamba de trabalho",det:"o farol em formato de C com DRL — assinatura da nova Ranger",int:"a tela vertical grande mesmo na XL e o freio de mão eletrônico",tras:"a caçamba com o degrau lateral no para-choque — mostre alguém 'usando' o degrau com o pé",erro:"foto de frente reta sem o DRL ligado: o C do farol é o que identifica o modelo novo"},
+{b:"Mitsubishi",n:"L200 Triton Katana",v:"2.4 Biturbo Diesel · 2026/2027",lojas:["WebCar"],body:"picape",sig:"frente 'Dynamic Shield' cromada e porte quadrado da nova geração",det:"o conjunto cromado da frente com os faróis em dois andares",int:"o painel novo com tela flutuante e o seletor de modos de tração",tras:"a caçamba com a tampa e o nome Triton em relevo",erro:"ângulo alto demais achata o capô alto dela — desça a câmera"},
+{b:"Fiat",n:"Strada Endurance",v:"1.3 Firefly Cabine Simples · 2025",lojas:["WebCar"],body:"picape",sig:"picape de trabalho: caçamba grande, altura do solo e simplicidade",det:"a frente alta com a grade Fiat e o para-choque de trabalho",int:"o interior simples e limpo — foto honesta, sem esconder o acabamento de trabalho",tras:"a caçamba vazia e limpa, que é onde ela ganha a venda",erro:"enfeitar demais: comprador de Strada quer ver caçamba, pneu e altura do solo"},
+{b:"Jeep",n:"Compass",v:"T270, Diesel e Série S · 2020 a 2025",lojas:["Brakkar","WebCar"],body:"suv",sig:"grade de sete fendas, teto em dois tons nas versões top e porte premium",det:"a grade de sete fendas com o farol LED — close frontal é a identidade Jeep",int:"a tela de 10,1 pol. e o painel digital das versões novas; couro nas top",tras:"a lanterna afilada com o nome Compass na tampa",erro:"fotografar a grade de longe: as sete fendas precisam aparecer nítidas na capa"},
+{b:"Jeep",n:"Commander",v:"T270 e TD380 Diesel · 7 lugares · 2022/2023",lojas:["WebCar"],body:"suv",sig:"Compass esticado: lateral longa, cromados e terceira fileira",det:"a janela traseira longa e o friso cromado que desenha o teto",int:"a terceira fileira e o porta-malas com os bancos rebatidos — as duas fotos",tras:"a traseira larga com lanternas unidas pelo friso",erro:"vender como Compass maior sem mostrar os 7 lugares por dentro"},
+{b:"Jeep",n:"Renegade Longitude",v:"1.8 / T270 · 2016 a 2022",lojas:["Brakkar"],body:"suv",sig:"caixotinho simpático: farol redondo com X, lanterna com X e teto alto",det:"o farol redondo e a lanterna traseira com o X — os dois closes são obrigatórios",int:"o painel com os detalhes escondidos (easter eggs Jeep) e a tela",tras:"a lanterna com X acesa — foto traseira 3/4 baixa",erro:"ângulo alto: o Renegade rende de baixo, parecendo maior do que é"},
+{b:"Volkswagen",n:"T-Cross",v:"200 TSI e 250 TSI Highline · 2020 a 2025",lojas:["Brakkar","WebCar"],body:"suv",sig:"SUV compacto alto, grade com barra de LED nas novas e rodas da Highline",det:"a barra que une os faróis e a roda diamantada da Highline",int:"o painel digital e a central VW Play acesa",tras:"a régua que atravessa a tampa ligando as lanternas",erro:"foto lateral sem mostrar a altura do solo — o vão livre é o charme dele"},
+{b:"Hyundai",n:"Creta",v:"1.0 TGDI Platinum e 1.6 Ultimate · 2023 a 2026",lojas:["WebCar"],body:"suv",sig:"grade paramétrica que esconde o DRL e traseira polêmica que vira assunto",det:"o DRL escondido na grade aceso — foto frontal com ele ligado é capa certa",int:"o teto panorâmico (Ultimate) e a tela com o painel integrado",tras:"a lanterna que continua o desenho da grade — mostre acesa",erro:"deixar o DRL apagado na frente: sem ele, a grade parece 'buraco' na foto"},
+{b:"Honda",n:"HR-V EXL",v:"1.5 Sensing · 2024/2025",lojas:["WebCar"],body:"suv",sig:"linhas limpas de cupê, maçaneta traseira escondida e interior minimalista",det:"a maçaneta traseira embutida na coluna — detalhe que surpreende no anúncio",int:"o painel limpo com a tela flutuante e a saída de ar que atravessa o painel",tras:"a régua de LED fina que cruza a tampa inteira",erro:"foto lateral sem destacar a linha de cupê — posicione a luz para desenhar o teto caindo"},
+{b:"Ford",n:"EcoSport Freestyle",v:"1.5 Ti-VCT · 2017/2018",lojas:["Brakkar","WebCar"],body:"suv",sig:"estepe na tampa traseira, teto alto e porta traseira que abre para o lado",det:"a grade grande e o teto com rack da Freestyle",int:"a tela flutuante do SYNC e o espaço alto da cabine",tras:"o estepe na tampa — foto traseira reta é a identidade do EcoSport, não esconda",erro:"tentar esconder o estepe: ele é o que diferencia o EcoSport de todo o resto"},
+{b:"Ford",n:"Territory Titanium",v:"1.5 EcoBoost · 2022/2023",lojas:["WebCar"],body:"suv",sig:"grade enorme pontilhada, interior com telas duplas e muito espaço traseiro",det:"a grade pontilhada com o farol dividido em dois andares",int:"as telas duplas e o banco traseiro com espaço de sedan grande",tras:"a lanterna em L e a tampa com o nome Territory",erro:"não mostrar o banco traseiro: espaço interno é o forte dele contra Compass e T-Cross"},
+{b:"Kia",n:"Sorento EX V6",v:"3.3 V6 · 2017/2018",lojas:["WebCar"],body:"suv",sig:"SUV grande de 7 lugares, grade 'nariz de tigre' e muito cromado",det:"a grade nariz de tigre e o farol com projetor",int:"os 7 lugares e o teto alto — foto da terceira fileira montada",tras:"a traseira larga com as lanternas horizontais",erro:"foto de perto: ele é grande, precisa de distância para caber com presença"},
+{b:"Toyota",n:"Hilux SW4 SRX",v:"2.8 Diesel 7 lugares · 2022",lojas:["WebCar"],body:"suv",sig:"SUV de chassi com porte alto, grade grande e 7 lugares",det:"a grade larga e a altura do solo — foto baixa de frente",int:"a terceira fileira e o acabamento SRX em couro",tras:"a traseira alta e reta com a tampa grande",erro:"fotografar em vaga apertada: o SW4 precisa de espaço ao redor para mostrar o porte"},
+{b:"Hyundai",n:"HB20S",v:"Sedan compacto · 2020 a 2024",lojas:["Brakkar","WebCar"],body:"sedan",sig:"sedan compacto de traseira curta e porta-malas generoso para a categoria",det:"a grade em cascata e o farol com DRL",int:"a multimídia flutuante e o espaço do banco traseiro",tras:"o porta-malas aberto vazio — em sedan compacto, mala vende",erro:"foto traseira 3/4 alta demais esconde o volume do porta-malas"},
+{b:"Honda",n:"Civic EXL / Touring",v:"2.0 e 1.5 Turbo · 2018 (G10)",lojas:["WebCar"],body:"sedan",sig:"sedan baixo e largo, traseira fastback e lanterna em C",det:"a lanterna traseira em C acesa — assinatura do Civic G10",int:"o painel com a tela e, no Touring, o teto solar e o painel digital",tras:"a traseira fastback com o aerofólio discreto e a lanterna em C",erro:"foto de cima: o Civic G10 é baixo e largo, pede câmera na altura do quadril"},
+{b:"Volkswagen",n:"Virtus Exclusive",v:"1.4 250 TSI · 2026",lojas:["WebCar"],body:"sedan",sig:"sedan com entre-eixos de carro maior e porta-malas gigante",det:"a frente com a barra cromada e o farol LED",int:"o painel digital, a VW Play e o banco traseiro espaçoso",tras:"o porta-malas aberto — um dos maiores da categoria, mostre vazio e fundo",erro:"não abrir o porta-malas: no Virtus, a mala é o fechamento da venda"},
+{b:"Volkswagen",n:"Jetta GLI",v:"2.0 350 TSI · 2025/2026",lojas:["WebCar"],body:"sedan",sig:"o esportivo da linha: friso vermelho na grade, pinças vermelhas e escapamento duplo",det:"a pinça de freio vermelha atrás da roda e o friso vermelho da grade — dois closes",int:"os bancos esportivos, o volante GLI e o painel digital com modo Sport",tras:"o escapamento duplo e o difusor — traseira 3/4 baixa é a foto dele",erro:"fotografar como sedan comum: sem os detalhes vermelhos, ninguém percebe que é o GLI"},
+{b:"BMW",n:"320i / 330i M Sport",v:"2.0 Turbo · 2019 a 2024",lojas:["WebCar"],body:"sedan",sig:"duplo rim, capô longo, tração traseira e pacote M nas esportivas",det:"a grade de duplo rim e o farol LED/laser com a assinatura em L",int:"o cockpit voltado ao motorista, a tela e os bancos M",tras:"a lanterna em L e a saída de escapamento do pacote M",erro:"foto frontal descentralizada: BMW pede simetria e precisão no enquadramento"},
+{b:"Ford",n:"Focus",v:"Hatch e Sedan · 2015 a 2019",lojas:["Brakkar","WebCar"],body:"hatch",sig:"hatch médio de linhas afiadas, grade trapezoidal e interior bem acabado",det:"a grade trapezoidal cromada e o farol afilado",int:"o painel envolvente com a tela do SYNC e os bancos bem desenhados",tras:"a lanterna que invade a lateral — foto traseira 3/4 mostra o desenho",erro:"tratar como hatch popular: o Focus rende com ângulos de carro maior, mais baixos"},
+{b:"Peugeot",n:"208 GT Turbo 200",v:"1.0 Turbo CVT · 2024/2025",lojas:["WebCar"],body:"hatch",sig:"DRL 'garra de leão', i-Cockpit com volante pequeno e painel 3D",det:"o DRL em garra/presa de leão aceso — close frontal obrigatório",int:"o i-Cockpit: volante pequeno com o painel por cima dele — fotografe do banco de trás, por cima do ombro",tras:"as três garras vermelhas nas lanternas unidas pela faixa preta",erro:"fotografar o painel de frente: o i-Cockpit só se entende na foto por cima do volante"},
+{b:"Fiat",n:"Mobi Trekking",v:"1.0 · 2025",lojas:["WebCar"],body:"hatch",sig:"compacto alto com adesivos Trekking, rack de teto e molduras nas caixas de roda",det:"o rack de teto e as molduras pretas que dão o ar aventureiro",int:"a multimídia e o interior simples bem limpo",tras:"a tampa traseira toda em vidro/preto brilhante",erro:"foto muito baixa tentando 'engrandecer': no Mobi, foto limpa e honesta vende mais"},
+{b:"Fiat",n:"Pulse Audace",v:"1.0 Turbo 200 · 2025/2026",lojas:["WebCar"],body:"suv",sig:"SUV compacto da Fiat: teto em dois tons e frente alta",det:"a frente alta com o logo Fiat grande e o teto bicolor",int:"o painel digital e a multimídia com o botão Sport no volante",tras:"a lanterna afilada e o teto caindo em estilo cupê",erro:"esquecer o botão Sport e o teto bicolor — são os detalhes que o cliente procura"},
+{b:"Chevrolet",n:"Camaro SS",v:"6.2 V8 Coupé · 2013/2014",lojas:["WebCar"],body:"coupe",sig:"muscle car: capô longo, ombros largos e ronco de V8",det:"o capô longo com a entrada de ar e o emblema SS",int:"os bancos de couro e o painel retrô com os relógios no console",tras:"os ombros traseiros largos e as quatro saídas de escapamento — foto bem baixa",erro:"foto alta ou de frente estreita: Camaro se fotografa de baixo, de 3/4, mostrando os ombros"},
+{b:"Fiat",n:"500 Cult",v:"1.4 · 2013/2014",lojas:["WebCar"],body:"hatch",sig:"retrô redondinho: faróis redondos, painel na cor do carro e charme italiano",det:"o farol redondo e o painel interno pintado na cor da carroceria",int:"o painel na cor do carro com o volante retrô — a foto interna é a mais importante dele",tras:"a traseira curta e redonda com a lanterna vertical",erro:"ângulos agressivos de esportivo: o 500 pede foto simpática, de frente 3/4 alta e leve"}
+];
+
+/* ============ ÂNGULOS POR CARROCERIA ============ */
+function buildAngles(m){
+  var pic = m.body==="picape";
+  return [
+   {id:"capa",t:"Foto de capa — Frente 3/4",pos:"45° da frente · lado do motorista",h:"Câmera a 80 cm do chão · 4 a 5 m do carro · zoom 2x",
+    why:"É a foto que decide o clique no anúncio. Neste modelo, ela junta "+m.sig+" num quadro só.",
+    how:"Roda dianteira virada mostrando o aro, farol/DRL ligado, carro ocupando 85% do quadro e um palmo de chão na frente do para-choque.",
+    warn:m.erro},
+   {id:"frente",t:"Frente reta",pos:"De frente, no eixo do carro",h:"Câmera a 90 cm · bem no centro da grade · 3 m do carro",
+    why:"Mostra largura e presença. Valoriza "+m.det+".",
+    how:"Centralize o logo no meio do quadro, horizonte nivelado e os dois faróis acesos. Nada de foto torta ou de cima.",
+    warn:"Foto de frente de cima achata o capô e esconde a grade — desça a câmera."},
+   {id:"lateral",t:"Lateral pura",pos:"90° · perfil completo",h:"Câmera a 1 m · no meio do carro · afaste-se até caber inteiro com folga",
+    why: pic ? "Na picape, a lateral conta a história inteira: cabine, caçamba e altura do solo de uma vez." : "A lateral mostra o desenho real do carro: linha do teto, rodas e proporção — sem distorção de lente.",
+    how:"Rodas retas, vidros fechados, câmera exatamente no meio do comprimento. Deixe o mesmo espaço na frente e atrás do carro.",
+    warn:"Chegar perto demais com o celular deforma as pontas: afaste-se e corte depois, se precisar."},
+   {id:"tras34",t:"Traseira 3/4",pos:"45° da traseira",h:"Câmera a 80 cm · 4 m do carro · zoom 2x",
+    why:"Segunda foto mais vista do anúncio. Aqui aparece "+m.tras+".",
+    how:"Lanterna acesa, tampa fechada e alinhada, placa da loja reta. Mostre um pedaço da lateral junto para dar profundidade.",
+    warn:"Traseira na sombra mata a foto: vire o carro para a luz bater na tampa."},
+   {id:"tras",t: pic ? "Caçamba / traseira reta" : "Traseira reta",pos:"Atrás, no eixo do carro",h:"Câmera a 1 m · centrada na tampa",
+    why: pic ? "Comprador de picape julga o carro pela caçamba. Mostre "+m.tras+"." : "Prova o alinhamento da tampa, das lanternas e do para-choque — foto de confiança.",
+    how: pic ? "Tampa aberta e caçamba vazia e limpa numa foto; fechada e alinhada em outra. As duas entram no anúncio." : "Tampa fechada, lanternas acesas e o nome do modelo legível no quadro.",
+    warn: pic ? "Caçamba com entulho, lona enrolada ou sujeira derruba o preço percebido na hora." : "Não fotografe com a tampa aberta nesta: a traseira reta é a foto do alinhamento."},
+   {id:"detalhe",t:"Detalhe que vende",pos:"Close · 1 a 1,5 m do ponto",h:"Câmera na altura do detalhe · foco travado no emblema/farol",
+    why:"É o close que diferencia este modelo dos outros no feed: "+m.det+".",
+    how:"Faça 3 closes: farol/grade, roda com o freio e emblema da versão. Quadro fechado, sem mostrar o resto do carro.",
+    warn:"Close tremido ou com reflexo do seu corpo no cromado estraga o detalhe — mude o seu ângulo, não o do carro."},
+   {id:"interior",t:"Interior completo",pos:"Porta traseira aberta · banco de trás",h:"Celular na horizontal · encostado no encosto, apontando ao painel",
+    why:"O interior fecha a venda. Neste modelo, o que precisa aparecer é "+m.int+".",
+    how:"Foto 1 (item 10 do checklist): painel inteiro a partir do banco traseiro. Foto 2 (item 11): bancos dianteiros pela porta aberta. Foto 3 (item 12): banco traseiro e teto. Telas acesas, tapetes no lugar, nada de objeto pessoal.",
+    map:[["10","Interior: painel do banco de trás — é a Foto 1 acima"],["11","Interior: bancos dianteiros — é a Foto 2 acima"],["12","Banco traseiro + teto — é a Foto 3 acima"]],
+    warn:"Interior escuro com flash estourado parece sujo: abra todas as portas e desligue o flash."}
+  ];
+}
+var SHOTLIST = ["Capa: frente 3/4 (roda virada, DRL ligado)","Frente reta (grade e faróis)","Lateral lado do motorista","Lateral lado do passageiro","Traseira 3/4 (lanterna acesa)","Traseira reta","Close: farol + grade","Close: roda + freio","Close: emblema da versão","Interior: painel do banco de trás","Interior: bancos dianteiros","Banco traseiro + teto","Porta-malas / caçamba aberta","Painel com km visível (motor ligado)"];
+var REEL = {
+  suv:"Abertura do reel: plano fechado na grade/farol subindo devagar até revelar o carro inteiro em 3/4 — o carro enorme no quadro 9:16. Depois closes lentos de 3–4 s: roda, teto, tela do painel e traseira 3/4, com cortes duros entre eles.",
+  picape:"Abertura do reel: frente baixa e fechada na grade, abrindo para a lateral inteira para mostrar cabine + caçamba. Closes lentos: roda, caçamba abrindo, seletor de tração e traseira 3/4 baixa. Cortes duros, carro sempre gigante no 9:16.",
+  sedan:"Abertura do reel: lateral em movimento lento da frente para a traseira, desenhando a linha do teto. Closes: farol, roda, porta-malas aberto e painel. Cortes duros, carro enchendo o 9:16.",
+  hatch:"Abertura do reel: frente 3/4 bem perto, subindo até o teto. Closes lentos: DRL/farol, roda, interior (o detalhe forte dele) e traseira. Cortes duros e carro grande no quadro.",
+  coupe:"Abertura do reel: traseira 3/4 bem baixa, nos ombros do carro, subindo devagar pelo capô longo. Closes: escapamento, capô, roda e interior. Cortes duros, presença máxima no 9:16."
+};
+
+/* ============ PLANTA (vista de cima) ============ */
+function plantaSVG(m){
+  var car="", t=m.body;
+  var bodyPath;
+  if(t==="picape") bodyPath="M150 26 C186 26 204 44 206 84 L208 168 C208 176 204 180 204 190 L204 330 C204 372 186 396 150 396 C114 396 96 372 96 330 L96 190 C96 180 92 176 92 168 L94 84 C96 44 114 26 150 26 Z";
+  else if(t==="sedan") bodyPath="M150 22 C182 22 198 42 200 82 L203 200 C204 250 203 320 200 356 C196 386 180 402 150 402 C120 402 104 386 100 356 C97 320 96 250 97 200 L100 82 C102 42 118 22 150 22 Z";
+  else if(t==="hatch") bodyPath="M150 34 C184 34 200 54 202 92 L204 190 C204 250 202 320 196 352 C188 382 176 392 150 392 C124 392 112 382 104 352 C98 320 96 250 96 190 L98 92 C100 54 116 34 150 34 Z";
+  else if(t==="coupe") bodyPath="M150 20 C180 20 196 44 198 88 L202 210 C203 270 200 340 192 366 C184 392 172 404 150 404 C128 404 116 392 108 366 C100 340 97 270 98 210 L102 88 C104 44 120 20 150 20 Z";
+  else bodyPath="M150 30 C186 30 202 50 204 90 L206 180 C206 240 205 320 200 352 C194 384 180 398 150 398 C120 398 106 384 100 352 C95 320 94 240 94 180 L96 90 C98 50 114 30 150 30 Z";
+  var cabin = (t==="picape")
+    ? '<path d="M104 108 L196 108 L198 196 L102 196 Z" fill="none" stroke="DETAIL" stroke-width="2.5"/><line x1="100" y1="238" x2="200" y2="238" stroke="DETAIL" stroke-width="2.5" stroke-dasharray="7 6"/><text x="150" y="330" text-anchor="middle" font-size="15" fill="DETAIL" font-family="Barlow" font-weight="600">CAÇAMBA</text>'
+    : '<path d="M106 118 C106 104 120 96 150 96 C180 96 194 104 194 118 L196 176 L104 176 Z" fill="none" stroke="DETAIL" stroke-width="2.5"/><path d="M104 268 L196 268 L194 300 C194 316 178 324 150 324 C122 324 106 316 106 300 Z" fill="none" stroke="DETAIL" stroke-width="2.5"/>';
+  car = '<path d="'+bodyPath+'" fill="CAR" fill-opacity="0.10" stroke="CAR" stroke-width="3.5"/>'
+      + cabin.replace(/DETAIL/g,"var(--planta-detail)")
+      + '<rect x="86" y="86" width="16" height="42" rx="7" fill="CAR"/><rect x="198" y="86" width="16" height="42" rx="7" fill="CAR"/>'
+      + '<rect x="86" y="300" width="16" height="42" rx="7" fill="CAR"/><rect x="198" y="300" width="16" height="42" rx="7" fill="CAR"/>'
+      + '<rect x="76" y="128" width="14" height="26" rx="5" fill="CAR"/><rect x="210" y="128" width="14" height="26" rx="5" fill="CAR"/>'
+      + '<text x="150" y="66" text-anchor="middle" font-size="14" fill="CAR" font-family="Barlow" font-weight="700" letter-spacing="2">FRENTE</text>';
+  car = car.split("CAR").join("var(--planta-car)");
+  var dots = [
+    {id:"capa",x:262,y:64},{id:"frente",x:150,y:16},{id:"lateral",x:278,y:212},
+    {id:"tras34",x:262,y:362},{id:"tras",x:150,y:412},{id:"detalhe",x:38,y:64},{id:"interior",x:150,y:212}
+  ];
+  var g = dots.map(function(d,i){
+    return '<g class="pdot" data-angle="'+d.id+'" tabindex="0" role="button" aria-label="Ângulo '+(i+1)+'">'
+      + '<circle cx="'+d.x+'" cy="'+d.y+'" r="17" fill="var(--dot)" stroke="#fff" stroke-width="2.5" style="cursor:pointer"/>'
+      + '<text x="'+d.x+'" y="'+(d.y+6)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Barlow Condensed" style="pointer-events:none">'+(i+1)+'</text></g>';
+  }).join("");
+  var grid="";
+  for(var x=30;x<=270;x+=30) grid+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="428" stroke="var(--planta-line)" stroke-width="1" opacity="0.35"/>';
+  for(var y=28;y<=428;y+=28) grid+='<line x1="0" y1="'+y+'" x2="300" y2="'+y+'" stroke="var(--planta-line)" stroke-width="1" opacity="0.35"/>';
+  return '<svg viewBox="0 0 300 428" role="img" aria-label="Planta do carro vista de cima com as posições de câmera numeradas">'+grid+car+g+'</svg>';
+}
+
+/* ============ ESTADO + RENDER ============ */
+var state = {q:"", store:"all", brand:"all", body:"all", current:null, done:{}, activeAngle:"capa", custom:0};
+var allModels = MODELS.slice();
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function filtered(){
+  return allModels.filter(function(m){
+    if(state.store!=="all" && m.lojas.indexOf(state.store)<0) return false;
+    if(state.brand!=="all" && m.b!==state.brand) return false;
+    if(state.body!=="all" && m.body!==state.body) return false;
+    if(state.q){ var hay=(m.b+" "+m.n+" "+m.v).toLowerCase(); if(hay.indexOf(state.q.toLowerCase())<0) return false; }
+    return true;
+  });
+}
+function renderChips(){
+  var brands=[]; allModels.forEach(function(m){ if(brands.indexOf(m.b)<0) brands.push(m.b); });
+  brands.sort();
+  var bh='<button type="button" class="chip" data-brand="all" aria-pressed="'+(state.brand==="all")+'">Todas as marcas</button>';
+  brands.forEach(function(b){ bh+='<button type="button" class="chip" data-brand="'+esc(b)+'" aria-pressed="'+(state.brand===b)+'">'+esc(b)+'</button>'; });
+  document.getElementById("brandChips").innerHTML=bh;
+  var keys=Object.keys(BODY);
+  var ch='<button type="button" class="chip" data-body="all" aria-pressed="'+(state.body==="all")+'">Todas as carrocerias</button>';
+  keys.forEach(function(k){ ch+='<button type="button" class="chip" data-body="'+k+'" aria-pressed="'+(state.body===k)+'">'+BODY[k].label+'</button>'; });
+  document.getElementById("bodyChips").innerHTML=ch;
+}
+function renderList(){
+  var list=filtered(), el=document.getElementById("modelList");
+  document.getElementById("count").textContent = list.length + (list.length===1?" modelo no estoque":" modelos no estoque");
+  if(!list.length){ el.innerHTML='<div class="empty">Nenhum modelo com esse filtro. Limpe a busca ou adicione o modelo manualmente no fim da página.</div>'; return; }
+  el.innerHTML=list.map(function(m){
+    var cur = state.current===m;
+    return '<button type="button" class="model-btn" data-id="'+esc(m.b+"|"+m.n)+'" aria-current="'+cur+'">'
+      +'<span class="mb-brand">'+esc(m.b)+'</span>'
+      +'<span class="mb-name">'+esc(m.n)+'</span>'
+      +'<span class="mb-meta">'+esc(m.v)+'</span>'
+      +'<span class="tags"><span class="tag">'+BODY[m.body].label+'</span>'
+      + m.lojas.map(function(l){return '<span class="tag store">'+l+'</span>';}).join("") +'</span></button>';
+  }).join("");
+  if(!state.current || list.indexOf(state.current)<0){ if(list.length) selectModel(list[0], false); }
+  else renderDetail();
+}
+function selectModel(m, scroll){
+  state.current=m; state.done={}; state.activeAngle="capa";
+  var btns=document.querySelectorAll(".model-btn");
+  btns.forEach(function(b){ b.setAttribute("aria-current", b.getAttribute("data-id")===(m.b+"|"+m.n) ? "true":"false"); });
+  renderDetail();
+  if(scroll && window.innerWidth<=860){ document.getElementById("detail").scrollIntoView({behavior:"smooth", block:"start"}); }
+}
+function renderDetail(){
+  var m=state.current; if(!m) return;
+  var angles=buildAngles(m);
+  var angHtml=angles.map(function(a,i){
+    var mapHtml = a.map ? '<div class="map"><span class="map-title">Estas 3 fotos são os itens 10, 11 e 12 do checklist — Sequência do anúncio, logo abaixo:</span><ul>'
+      + a.map.map(function(mi){ return '<li><span class="mi">'+mi[0]+'</span><span>'+mi[1]+'</span></li>'; }).join("")
+      + '</ul><span style="display:block;margin-top:6px;color:var(--muted)">Fez a foto aqui no ângulo 7? Marque o mesmo número (10, 11 ou 12) no checklist para não se perder na hora de fotografar.</span></div>' : '';
+    return '<article class="angle'+(state.activeAngle===a.id?" active":"")+'" id="ang-'+a.id+'">'
+      +'<div class="angle-top"><div class="angle-num">'+(i+1)+'</div><div><h4>'+a.t+'</h4><div class="pos">'+a.pos+'</div></div></div>'
+      +'<p class="how"><b>Como fazer:</b> '+a.h+'. '+a.how+'</p>'
+      + mapHtml
+      +'<p class="why"><b>Por que valoriza:</b> '+a.why+'</p>'
+      +'<p class="warn"><b>Evite:</b> '+a.warn+'</p></article>';
+  }).join("");
+  var legend=angles.map(function(a,i){ return '<button type="button" data-angle="'+a.id+'" aria-pressed="'+(state.activeAngle===a.id)+'">'+(i+1)+' · '+a.t.split("—")[0].replace("Foto de capa","Capa")+'</button>'; }).join("");
+  var doneCount=Object.keys(state.done).filter(function(k){return state.done[k];}).length;
+  var shots=SHOTLIST.map(function(s,i){
+    var d=state.done[i];
+    return '<button type="button" class="shot'+(d?" done":"")+'" data-shot="'+i+'" aria-pressed="'+!!d+'"><span class="n">'+(i+1)+'</span><span class="lbl">'+s+'</span><span class="st">'+(d?"Feita":"Fazer")+'</span></button>';
+  }).join("");
+  document.getElementById("detail").innerHTML =
+    '<div class="detail-head"><div class="brand">'+esc(m.b)+' · '+BODY[m.body].label+' · '+m.lojas.join(" + ")+'</div>'
+    +'<h2>'+esc(m.n)+'</h2><div class="ver">'+esc(m.v)+'</div></div>'
+    +'<p class="sig"><strong>Assinatura do modelo:</strong> '+esc(m.sig)+'. Todo o roteiro abaixo foi montado em cima disso.</p>'
+    +'<div class="detail-grid"><div class="planta-box"><h3>Planta — posição de cada foto</h3><div class="planta">'+plantaSVG(m)+'</div>'
+    +'<div class="planta-legend">'+legend+'</div>'
+    +'<p class="planta-note">Toque num número da planta (ou nas etiquetas) para destacar o ângulo na lista ao lado. A frente do carro está no topo da planta.</p></div>'
+    +'<div class="angles"><h3>Roteiro de fotos — na ordem de captura</h3>'+angHtml+'</div></div>'
+    +'<div class="reel"><h3>Para o reel (9:16)</h3><p>'+REEL[m.body]+' Neste modelo, garanta o close de '+esc(m.det)+'.</p></div>'
+    +'<div class="check"><h3>Sequência do anúncio — '+esc(m.n)+'</h3>'
+    +'<p class="sub">A ordem abaixo é a ordem em que as fotos aparecem bem em WebMotors, OLX e no site da loja. Toque para marcar cada foto feita (vale só nesta sessão).</p>'
+    +'<div class="check-grid">'+shots+'</div>'
+    +'<div class="check-actions"><span class="progress" id="prog">'+doneCount+' de '+SHOTLIST.length+' fotos</span>'
+    +'<button type="button" class="btn primary" id="copyBtn">Copiar roteiro</button>'
+    +'<button type="button" class="btn ghost" id="resetBtn">Recomeçar</button></div></div>';
+  bindDetail();
+  refreshVidTakes();
+}
+function setAngle(id){
+  state.activeAngle=id;
+  document.querySelectorAll(".angle").forEach(function(a){ a.classList.toggle("active", a.id==="ang-"+id); });
+  document.querySelectorAll(".planta-legend button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-angle")===id ? "true":"false"); });
+  var el=document.getElementById("ang-"+id);
+  if(el && window.innerWidth>980) el.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function bindDetail(){
+  document.querySelectorAll(".pdot").forEach(function(d){
+    d.addEventListener("click", function(){ setAngle(d.getAttribute("data-angle")); });
+    d.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setAngle(d.getAttribute("data-angle")); } });
+  });
+  document.querySelectorAll(".planta-legend button").forEach(function(b){
+    b.addEventListener("click", function(){ setAngle(b.getAttribute("data-angle")); });
+  });
+  document.querySelectorAll(".shot").forEach(function(s){
+    s.addEventListener("click", function(){
+      var i=s.getAttribute("data-shot"); state.done[i]=!state.done[i];
+      s.classList.toggle("done", state.done[i]); s.setAttribute("aria-pressed", state.done[i]?"true":"false");
+      s.querySelector(".st").textContent = state.done[i] ? "Feita" : "Fazer";
+      var c=Object.keys(state.done).filter(function(k){return state.done[k];}).length;
+      document.getElementById("prog").textContent = c+" de "+SHOTLIST.length+" fotos";
+      if(c===SHOTLIST.length) toast("Sequência completa! Anúncio pronto para subir.");
+    });
+  });
+  var cb=document.getElementById("copyBtn");
+  if(cb) cb.addEventListener("click", function(){
+    var m=state.current, angles=buildAngles(m);
+    var txt="ROTEIRO DE FOTOS — "+m.b+" "+m.n+" ("+m.v+")\nAssinatura: "+m.sig+"\n\nÂNGULOS:\n"
+      + angles.map(function(a,i){ var line=(i+1)+". "+a.t+" — "+a.pos+". "+a.h; if(a.how) line+=". "+a.how; if(a.map) line+=" [No checklist da Sequência do anúncio: "+a.map.map(function(mi){return "item "+mi[0]+" = "+mi[1];}).join("; ")+"]"; return line; }).join("\n")
+      + "\n\nSEQUÊNCIA DO ANÚNCIO:\n" + SHOTLIST.map(function(s,i){ return (i+1)+". "+s; }).join("\n");
+    function ok(){ toast("Roteiro copiado — cole no WhatsApp ou nas notas."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, function(){ fallback(); }); } else fallback();
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); ok();}catch(e){ toast("Não consegui copiar — segure e copie da tela."); } document.body.removeChild(ta); }
+  });
+  var rb=document.getElementById("resetBtn");
+  if(rb) rb.addEventListener("click", function(){ state.done={}; renderDetail(); });
+}
+var toastTimer=null;
+function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); },2600); }
+
+/* ============ EVENTOS ============ */
+document.getElementById("q").addEventListener("input", function(e){ state.q=e.target.value; renderList(); });
+document.querySelectorAll(".seg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true"); state.store=b.getAttribute("data-store"); renderList();
+  });
+});
+document.getElementById("brandChips").addEventListener("click", function(e){
+  var b=e.target.closest("button[data-brand]"); if(!b) return; state.brand=b.getAttribute("data-brand"); renderChips(); renderList();
+});
+document.getElementById("bodyChips").addEventListener("click", function(e){
+  var b=e.target.closest("button[data-body]"); if(!b) return; state.body=b.getAttribute("data-body"); renderChips(); renderList();
+});
+document.getElementById("modelList").addEventListener("click", function(e){
+  var b=e.target.closest("button[data-id]"); if(!b) return;
+  var parts=b.getAttribute("data-id").split("|");
+  var m=allModels.filter(function(x){ return x.b===parts[0] && x.n===parts[1]; })[0];
+  if(m) selectModel(m, true);
+});
+document.getElementById("manualForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var brand=document.getElementById("mBrand").value.trim(), model=document.getElementById("mModel").value.trim(), body=document.getElementById("mBody").value;
+  if(!brand || !model) return;
+  var generic={
+    suv:{sig:"porte alto, rodas grandes e linha de ombro marcada",det:"a grade com o farol e a roda da versão",int:"a tela central acesa e o espaço do banco traseiro",tras:"a lanterna e o nome do modelo na tampa",erro:"fotografar de cima — SUV pede câmera baixa para parecer imponente"},
+    picape:{sig:"cabine alta, caçamba e altura do solo",det:"a grade e o farol dianteiro",int:"o painel e o seletor de tração, se tiver",tras:"a caçamba aberta, vazia e limpa",erro:"esconder a caçamba — é nela que a picape se vende"},
+    sedan:{sig:"linha longa e baixa, com porta-malas definido",det:"a grade com o farol de LED",int:"o painel e o espaço do banco traseiro",tras:"o porta-malas aberto e vazio",erro:"não abrir o porta-malas — em sedan, a mala fecha a venda"},
+    hatch:{sig:"traseira curta e desenho jovem",det:"o farol com a assinatura de LED",int:"a multimídia e o acabamento da versão",tras:"a lanterna e a tampa traseira",erro:"foto distante demais: hatch rende de perto, enchendo o quadro"},
+    coupe:{sig:"capô longo, teto baixo e ombros largos",det:"o capô e o emblema da versão esportiva",int:"os bancos esportivos e o volante",tras:"os ombros traseiros e o escapamento",erro:"foto alta: esportivo se fotografa de baixo, em 3/4"}
+  }[body];
+  var m={b:brand, n:model, v:"Adicionado manualmente", lojas:["Manual"], body:body, sig:generic.sig, det:generic.det, int:generic.int, tras:generic.tras, erro:generic.erro};
+  allModels.unshift(m);
+  state.store="all"; state.brand="all"; state.body="all"; state.q=""; document.getElementById("q").value="";
+  document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-store")==="all" ? "true":"false"); });
+  renderChips(); renderList(); selectModel(m, true);
+  toast("Guia montado para "+brand+" "+model+".");
+  e.target.reset();
+});
+
+/* ============ CÂMERA + MARCA D'ÁGUA ============ */
+var camStream=null;
+var camVideo=document.getElementById("camVideo");
+var wmOverlay=document.getElementById("wmOverlay");
+/* ---- zoom automático natural: sem controle manual. Ao abrir a câmera (e ao
+   tocar na prévia, ao reposicionar), o movimento acontece sozinho, devagar.
+   Direção "out" (abrir): começa fechado no detalhe e recua até o enquadramento
+   aberto (1x). Direção "in" (fechar): começa aberto (1x) e fecha até o detalhe.
+   Usa a lente (applyConstraints) quando o aparelho libera; senão, zoom digital
+   com escala na prévia e recorte central na foto. ---- */
+var photoZoomMin=1; /* zoom mínimo escolhido pelo usuário: ponto mais aberto */
+var photoZoomMax=2.6; /* zoom máximo escolhido: ponto mais fechado do movimento */
+var zoomState={mode:"digital", current:1, target:1, min:1, max:4, raf:null, track:null};
+var zoomVal=document.getElementById("zoomVal");
+var recuoOn=true;
+var zoomDir="out";
+var reduceMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fmtZoom(z){ return z.toFixed(1).replace(".",",")+"x"; }
+function applyZoomFrame(){
+  var zs=zoomState;
+  if(reduceMotion){ zs.current=zs.target; }
+  else{
+    var diff=zs.target-zs.current;
+    /* passo curto de propósito: o recuo desliza devagar, sem pulo */
+    zs.current = Math.abs(diff)<0.008 ? zs.target : zs.current+diff*0.045;
+  }
+  if(zs.mode==="hw" && zs.track){
+    try{ var p=zs.track.applyConstraints({advanced:[{zoom:zs.current}]}); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  } else {
+    camVideo.style.transform="scale("+zs.current+")";
+  }
+  zoomVal.textContent=fmtZoom(zs.current);
+  if(zs.current!==zs.target){ zs.raf=requestAnimationFrame(applyZoomFrame); }
+  else{ zs.raf=null; }
+}
+function startAutoZoom(){
+  var zs=zoomState;
+  if(!recuoOn || !camStream) return;
+  var detalhe=Math.min(photoZoomMax, zs.max);
+  var aberto=Math.max(photoZoomMin, zs.min);
+  if(detalhe<=aberto+0.05) return;
+  if(zoomDir==="in"){ zs.current=aberto; zs.target=detalhe; }
+  else{ zs.current=detalhe; zs.target=aberto; }
+  if(!zs.raf) zs.raf=requestAnimationFrame(applyZoomFrame);
+}
+function syncPhotoZoomUI(){
+  document.getElementById("photoZoomMinVal").textContent=fmtZoom(photoZoomMin);
+  document.getElementById("photoZoomMaxVal").textContent=fmtZoom(photoZoomMax);
+  var s=document.getElementById("photoZoomSummary");
+  if(zoomDir==="in") s.textContent="Vai de "+fmtZoom(photoZoomMin)+" até "+fmtZoom(photoZoomMax)+" — começa no carro inteiro e fecha até o detalhe.";
+  else s.textContent="Vai de "+fmtZoom(photoZoomMax)+" até "+fmtZoom(photoZoomMin)+" — começa no detalhe e abre até o carro inteiro.";
+}
+document.getElementById("photoZoomMin").addEventListener("input", function(){
+  photoZoomMin=parseFloat(this.value);
+  if(photoZoomMin>=photoZoomMax-0.1){ photoZoomMax=Math.min(6, photoZoomMin+0.5); document.getElementById("photoZoomMax").value=photoZoomMax; }
+  syncPhotoZoomUI();
+  startAutoZoom();
+});
+document.getElementById("photoZoomMax").addEventListener("input", function(){
+  photoZoomMax=parseFloat(this.value);
+  if(photoZoomMax<=photoZoomMin+0.1){ photoZoomMin=Math.max(1, photoZoomMax-0.5); document.getElementById("photoZoomMin").value=photoZoomMin; }
+  syncPhotoZoomUI();
+  startAutoZoom();
+});
+document.getElementById("recuoToggle").addEventListener("click", function(){
+  recuoOn=!recuoOn;
+  this.setAttribute("aria-pressed", recuoOn ? "true" : "false");
+  this.textContent=recuoOn ? "Ligado" : "Desligado";
+  if(recuoOn) startAutoZoom();
+});
+function setZoomDir(d){
+  zoomDir=d;
+  document.getElementById("dirOut").setAttribute("aria-pressed", d==="out" ? "true" : "false");
+  document.getElementById("dirIn").setAttribute("aria-pressed", d==="in" ? "true" : "false");
+  syncPhotoZoomUI();
+  startAutoZoom();
+}
+syncPhotoZoomUI();
+document.getElementById("dirOut").addEventListener("click", function(){ setZoomDir("out"); });
+document.getElementById("dirIn").addEventListener("click", function(){ setZoomDir("in"); });
+camVideo.addEventListener("click", function(){ startAutoZoom(); });
+function setupZoom(){
+  var zs=zoomState;
+  if(zs.raf){ cancelAnimationFrame(zs.raf); zs.raf=null; }
+  zs.current=1; zs.target=1; zs.mode="digital"; zs.track=null; zs.min=1; zs.max=4;
+  camVideo.style.transform="";
+  if(camStream){
+    var track=camStream.getVideoTracks()[0];
+    if(track && track.getCapabilities){
+      try{
+        var caps=track.getCapabilities();
+        if(caps && caps.zoom && typeof caps.zoom.max==="number" && caps.zoom.max>1){
+          zs.mode="hw"; zs.track=track;
+          zs.min=(typeof caps.zoom.min==="number" && caps.zoom.min>=1) ? caps.zoom.min : 1;
+          zs.max=Math.min(caps.zoom.max, 8);
+        }
+      }catch(e){}
+    }
+  }
+  zoomVal.textContent=fmtZoom(1);
+  /* posicionou a câmera: o movimento automático acontece sozinho, na direção escolhida */
+  setTimeout(startAutoZoom, 350);
+}
+function resetZoom(){
+  var zs=zoomState;
+  if(zs.raf){ cancelAnimationFrame(zs.raf); zs.raf=null; }
+  zs.current=1; zs.target=1; zs.track=null;
+  camVideo.style.transform="";
+  zoomVal.textContent=fmtZoom(1);
+}
+function wmTextVal(){ return document.getElementById("wmText").value.trim(); }
+function syncOverlay(){
+  var t=wmTextVal();
+  wmOverlay.textContent=t;
+  wmOverlay.style.display = t ? "flex" : "none";
+  wmOverlay.style.opacity = document.getElementById("wmOpacity").value/100;
+  wmOverlay.className = "wm-overlay pos-"+document.getElementById("wmPos").value;
+}
+["wmText","wmPos","wmOpacity"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", syncOverlay);
+  document.getElementById(id).addEventListener("change", syncOverlay);
+});
+document.querySelectorAll(".wm-preset").forEach(function(b){
+  b.addEventListener("click", function(){ document.getElementById("wmText").value=b.getAttribute("data-wm"); syncOverlay(); });
+});
+syncOverlay();
+function camMsg(msg){ document.getElementById("camMsg").textContent=msg||""; }
+document.getElementById("camStart").addEventListener("click", function(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    camMsg("Este navegador não liberou a câmera aqui dentro. Use “Aplicar numa foto pronta” — a marca sai igual na foto da galeria.");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}, audio:false}).then(function(s){
+    camStream=s; camVideo.srcObject=s; camVideo.style.display="block";
+    document.getElementById("camEmpty").style.display="none";
+    document.getElementById("shutter").style.display="flex";
+    document.getElementById("camStop").disabled=false;
+    document.getElementById("camStart").disabled=true;
+    setupZoom();
+    camMsg("");
+  }).catch(function(){
+    camMsg("A câmera não foi liberada. Confira a permissão de câmera do navegador — ou use “Aplicar numa foto pronta” para marcar uma foto da galeria.");
+  });
+});
+function stopCam(){
+  resetZoom();
+  if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); camStream=null; }
+  camVideo.srcObject=null; camVideo.style.display="none";
+  document.getElementById("camEmpty").style.display="";
+  document.getElementById("shutter").style.display="none";
+  document.getElementById("camStop").disabled=true;
+  document.getElementById("camStart").disabled=false;
+}
+document.getElementById("camStop").addEventListener("click", stopCam);
+function paintWatermark(ctx, W, H){
+  var text=wmTextVal(); if(!text) return;
+  text=text.toUpperCase();
+  var pos=document.getElementById("wmPos").value;
+  var op=document.getElementById("wmOpacity").value/100;
+  var size=Math.max(20, Math.round(W*0.042));
+  var pad=Math.round(W*0.028);
+  ctx.save();
+  ctx.globalAlpha=op;
+  ctx.font="700 "+size+"px 'Barlow Condensed','Barlow',sans-serif";
+  var tw=ctx.measureText(text).width;
+  var gap=Math.round(size*0.35), barW=Math.max(4, Math.round(size*0.2));
+  var total=barW+gap+tw;
+  var x = pos==="bl" ? pad : pos==="bc" ? Math.round((W-total)/2) : W-pad-total;
+  var y = pos==="tr" ? pad : H-pad-size;
+  ctx.shadowColor="rgba(0,0,0,.55)"; ctx.shadowBlur=Math.round(size*0.16); ctx.shadowOffsetY=Math.max(1, Math.round(size*0.05));
+  var accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#e4570d";
+  ctx.fillStyle=accent;
+  ctx.fillRect(x, y+Math.round(size*0.08), barW, Math.round(size*0.84));
+  ctx.fillStyle="#ffffff"; ctx.textBaseline="top";
+  ctx.fillText(text, x+barW+gap, y);
+  ctx.restore();
+}
+var lastShotBlob=null, lastShotName="foto-com-marca.jpg";
+function fillReviewShots(){
+  var sel=document.getElementById("reviewShot");
+  sel.innerHTML=SHOTLIST.map(function(s,i){
+    return '<option value="'+i+'"'+(state.done[i] ? " disabled" : "")+'>'+(i+1)+'. '+esc(s)+(state.done[i] ? " — já feita" : "")+'</option>';
+  }).join("");
+  for(var i=0;i<SHOTLIST.length;i++){ if(!state.done[i]){ sel.value=String(i); break; } }
+}
+function openReview(url){
+  lastShotUrl=url;
+  document.getElementById("reviewImg").src=url;
+  var dl=document.getElementById("reviewDownload");
+  dl.href=url; dl.download=lastShotName;
+  fillReviewShots();
+  var r=document.getElementById("review"); r.hidden=false;
+  r.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+var lastShotUrl=null;
+function addShot(canvas){
+  canvas.toBlob(function(blob){
+    if(!blob) return;
+    var url=URL.createObjectURL(blob);
+    var n=document.querySelectorAll(".wm-shot").length+1;
+    lastShotBlob=blob; lastShotName="foto-com-marca-"+n+".jpg";
+    var div=document.createElement("div"); div.className="wm-shot";
+    var img=document.createElement("img"); img.alt="Foto com a marca d'água aplicada"; img.src=url;
+    var a=document.createElement("a"); a.href=url; a.download=lastShotName; a.textContent="Baixar foto";
+    div.appendChild(img); div.appendChild(a);
+    document.getElementById("wmShots").appendChild(div);
+    openReview(url);
+    toast("Foto tirada — revise abaixo: baixe, compartilhe ou tire outra.");
+  }, "image/jpeg", 0.92);
+}
+document.getElementById("reviewShare").addEventListener("click", function(){
+  if(!lastShotBlob){ return; }
+  var file=null;
+  try{ file=new File([lastShotBlob], lastShotName, {type:"image/jpeg"}); }catch(e){}
+  if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    navigator.share({files:[file], title:"Foto com marca d'água"}).catch(function(){});
+  } else {
+    toast("Este aparelho não compartilha a foto direto daqui — toque em “Baixar foto” e compartilhe da galeria.");
+  }
+});
+document.getElementById("reviewAgain").addEventListener("click", function(){
+  document.getElementById("review").hidden=true;
+  document.getElementById("camStage").scrollIntoView({behavior:"smooth", block:"center"});
+  if(camStream) startAutoZoom();
+});
+document.getElementById("reviewMark").addEventListener("click", function(){
+  var sel=document.getElementById("reviewShot");
+  var i=parseInt(sel.value, 10);
+  if(isNaN(i) || state.done[i]) return;
+  state.done[i]=true;
+  renderDetail();
+  fillReviewShots();
+  toast("Item "+(i+1)+" marcado no checklist"+(state.current ? " do "+state.current.n : "")+".");
+});
+document.getElementById("shutter").addEventListener("click", function(){
+  if(!camStream || !camVideo.videoWidth) return;
+  var vw=camVideo.videoWidth, vh=camVideo.videoHeight;
+  var c=document.createElement("canvas");
+  c.width=vw; c.height=vh;
+  var ctx=c.getContext("2d");
+  if(zoomState.mode==="digital" && zoomState.current>1.01){
+    /* recorta o centro do quadro na mesma proporção da prévia ampliada */
+    var sw=vw/zoomState.current, sh=vh/zoomState.current;
+    ctx.drawImage(camVideo, (vw-sw)/2, (vh-sh)/2, sw, sh, 0, 0, vw, vh);
+  } else {
+    /* zoom de lente: o próprio fluxo da câmera já vem ampliado */
+    ctx.drawImage(camVideo, 0, 0);
+  }
+  paintWatermark(ctx, c.width, c.height);
+  addShot(c);
+});
+document.getElementById("wmFile").addEventListener("change", function(e){
+  var files=e.target.files; if(!files || !files.length) return;
+  Array.prototype.forEach.call(files, function(f){
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement("canvas");
+      c.width=img.naturalWidth; c.height=img.naturalHeight;
+      var ctx=c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      paintWatermark(ctx, c.width, c.height);
+      addShot(c);
+      URL.revokeObjectURL(img.src);
+    };
+    img.src=URL.createObjectURL(f);
+  });
+  e.target.value="";
+});
+
+/* ============ VÍDEO GUIADO — posiciona, aperta o play, o app faz o resto ============
+   O usuário só posiciona o celular onde a tomada manda e aperta o botão vermelho.
+   Durante a gravação o app, sozinho: faz o zoom (abrir, fechar ou nenhum, conforme
+   a escolha), toca a música e grava a música DENTRO do vídeo, queima a marca
+   d'água da loja e para sozinho no fim da tomada. A música é sintetizada na
+   página (Web Audio) — nenhum arquivo externo. */
+var vidZoomMin = 1; /* zoom mínimo do vídeo, escolhido pelo usuário: ponto mais aberto */
+var vidZoomMax = 2.4; /* zoom máximo do vídeo, escolhido pelo usuário: ponto mais fechado */
+var vidStream = null, vidRecorder = null, vidChunks = [], vidRaf = null;
+var vidRecording = false, vidCounting = false, vidRecStart = 0, vidStopTimer = null;
+var vidTakeIdx = 0, vidTakes = [], vidZoomMode = "out", vidMusicOn = true;
+var vidBlob = null, vidUrl = null, vidExt = "webm", vidMime = "", vidName = "";
+var vidVideo = document.getElementById("vidVideo");
+var vidCanvas = document.getElementById("vidCanvas");
+var vidCtx = vidCanvas.getContext("2d");
+
+function buildTakes(m){
+  if(!m) return [];
+  var pic = m.body === "picape";
+  return [
+    {t:"Abertura — o carro inteiro", dur:6, zoom:"out",
+     pos:"FRENTE 3/4, 45° do lado do motorista · câmera a 80 cm do chão (altura do quadril, agache um pouco) · 4 a 5 m do carro · celular NA VERTICAL · roda dianteira virada mostrando o aro",
+     tip:"É a abertura do reel: começa fechado no detalhe e abre sozinho até o carro inteiro."},
+    {t:"Close do detalhe que vende", dur:4, zoom:"in",
+     pos:"A 1 a 1,5 m do detalhe: " + m.det + " · câmera na altura do detalhe · celular NA VERTICAL",
+     tip:"Começa aberto e fecha sozinho até o detalhe — foco travado nele."},
+    {t: pic ? "Lateral — cabine + caçamba" : "Lateral inteira", dur:5, zoom:"out",
+     pos:"DE LADO, 90°, bem no MEIO do carro · câmera a 1 m do chão · afaste-se até o carro caber inteiro com uma folga de cada lado · rodas retas · celular NA VERTICAL",
+     tip:"O recuo abre o quadro devagar e mostra o comprimento todo do carro."},
+    {t:"Interior", dur:4, zoom:"in",
+     pos:"PORTA TRASEIRA ABERTA · celular encostado no encosto do banco de trás, apontando para o painel · telas acesas · celular NA VERTICAL",
+     tip:"Fecha devagar no painel: " + m.int + "."},
+    {t:"Traseira 3/4", dur:5, zoom:"out",
+     pos:"45° DA TRASEIRA · câmera a 80 cm do chão · 4 m do carro · lanterna acesa · celular NA VERTICAL",
+     tip:"Abre do detalhe da lanterna para a traseira inteira: " + m.tras + "."}
+  ];
+}
+function vidMsg(msg){ document.getElementById("vidMsg").textContent = msg || ""; }
+function setVidZoomMode(mode, silent){
+  vidZoomMode = mode;
+  document.getElementById("vzOff").setAttribute("aria-pressed", mode === "off" ? "true" : "false");
+  document.getElementById("vzOut").setAttribute("aria-pressed", mode === "out" ? "true" : "false");
+  document.getElementById("vzIn").setAttribute("aria-pressed", mode === "in" ? "true" : "false");
+  if(typeof syncVidZoomUI === "function") syncVidZoomUI();
+  if(!silent) vidMsg(mode === "off" ? "Zoom desligado: o quadro fica fixo durante a gravação." : mode === "out" ? "Zoom automático em ABRIR: começa fechado no detalhe e recua sozinho até o carro inteiro." : "Zoom automático em FECHAR: começa aberto no carro inteiro e fecha sozinho até o detalhe.");
+}
+document.getElementById("vzOff").addEventListener("click", function(){ if(!vidRecording) setVidZoomMode("off"); });
+document.getElementById("vzOut").addEventListener("click", function(){ if(!vidRecording) setVidZoomMode("out"); });
+document.getElementById("vzIn").addEventListener("click", function(){ if(!vidRecording) setVidZoomMode("in"); });
+document.getElementById("vidMusicToggle").addEventListener("click", function(){
+  if(vidRecording) return;
+  vidMusicOn = !vidMusicOn;
+  this.setAttribute("aria-pressed", vidMusicOn ? "true" : "false");
+  this.textContent = vidMusicOn ? "Música ligada" : "Música desligada";
+  vidMsg(vidMusicOn ? "A música toca na gravação e já sai dentro do vídeo." : "Sem música: o vídeo sai mudo.");
+});
+function selectVidTake(i){
+  if(vidRecording || vidCounting) return;
+  vidTakeIdx = i;
+  var btns = document.querySelectorAll(".vid-take");
+  btns.forEach(function(b, j){ b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+  var tk = vidTakes[i]; if(!tk) return;
+  document.getElementById("vidPos").innerHTML = "<b>Posicione a câmera:</b> " + esc(tk.pos) + "<br><span style='opacity:.85'>" + esc(tk.tip) + " Duração da tomada: " + tk.dur + "s — o vídeo para sozinho.</span>";
+  setVidZoomMode(tk.zoom, true);
+  vidMsg("Tomada " + (i + 1) + " de " + vidTakes.length + " — posicione o celular como manda a instrução e aperte o botão vermelho.");
+}
+function refreshVidTakes(){
+  vidTakes = buildTakes(state.current);
+  if(vidTakeIdx >= vidTakes.length) vidTakeIdx = 0;
+  var box = document.getElementById("vidTakes");
+  box.innerHTML = vidTakes.map(function(tk, i){
+    return '<button type="button" class="vid-take" data-vtake="' + i + '" aria-pressed="' + (i === vidTakeIdx) + '"><span class="tn">' + (i + 1) + '</span><span class="tt"><b>' + esc(tk.t) + '</b><span>' + esc(tk.pos.split("·")[0]) + '</span></span><span class="td">' + tk.dur + 's</span></button>';
+  }).join("");
+  box.querySelectorAll(".vid-take").forEach(function(b){
+    b.addEventListener("click", function(){ selectVidTake(parseInt(b.getAttribute("data-vtake"), 10)); });
+  });
+  var tk = vidTakes[vidTakeIdx];
+  if(tk){
+    document.getElementById("vidPos").innerHTML = "<b>Posicione a câmera:</b> " + esc(tk.pos) + "<br><span style='opacity:.85'>" + esc(tk.tip) + " Duração da tomada: " + tk.dur + "s — o vídeo para sozinho.</span>";
+    setVidZoomMode(tk.zoom, true);
+  }
+}
+/* ---- desenho da prévia/gravação no canvas 9:16 (o zoom mora aqui) ---- */
+function vidStartZoom(){ return vidZoomMode === "out" ? vidZoomMax : vidZoomMin; }
+function vidEndZoom(){ return vidZoomMode === "in" ? vidZoomMax : vidZoomMin; }
+function fmtVidZoom(z){ return z.toFixed(1).replace(".", ",") + "x"; }
+function syncVidZoomUI(){
+  document.getElementById("vidZoomMinVal").textContent = fmtVidZoom(vidZoomMin);
+  document.getElementById("vidZoomMaxVal").textContent = fmtVidZoom(vidZoomMax);
+  var s = document.getElementById("vidZoomSummary");
+  if(vidZoomMode === "off") s.textContent = "Sem zoom — quadro fixo em " + fmtVidZoom(vidZoomMin) + " durante toda a gravação.";
+  else if(vidZoomMode === "in") s.textContent = "Automático: fechar — vai de " + fmtVidZoom(vidZoomMin) + " até " + fmtVidZoom(vidZoomMax) + " durante a gravação, sozinho.";
+  else s.textContent = "Automático: abrir — vai de " + fmtVidZoom(vidZoomMax) + " até " + fmtVidZoom(vidZoomMin) + " durante a gravação, sozinho.";
+}
+document.getElementById("vidZoomMin").addEventListener("input", function(){
+  if(vidRecording){ this.value = vidZoomMin; return; }
+  vidZoomMin = parseFloat(this.value);
+  if(vidZoomMin >= vidZoomMax - 0.1){ vidZoomMax = Math.min(6, vidZoomMin + 0.5); document.getElementById("vidZoomMax").value = vidZoomMax; }
+  syncVidZoomUI();
+});
+document.getElementById("vidZoomMax").addEventListener("input", function(){
+  if(vidRecording){ this.value = vidZoomMax; return; }
+  vidZoomMax = parseFloat(this.value);
+  if(vidZoomMax <= vidZoomMin + 0.1){ vidZoomMin = Math.max(1, vidZoomMax - 0.5); document.getElementById("vidZoomMin").value = vidZoomMin; }
+  syncVidZoomUI();
+});
+function vidCurrentZoom(){
+  if(!vidRecording) return vidStartZoom();
+  var tk = vidTakes[vidTakeIdx]; if(!tk) return 1;
+  var p = (performance.now() - vidRecStart) / (tk.dur * 1000);
+  if(p < 0) p = 0; if(p > 1) p = 1;
+  var e = p * p * (3 - 2 * p); /* smoothstep: sai devagar, desliza, pousa devagar */
+  if(reduceMotion) e = p;
+  return vidStartZoom() + (vidEndZoom() - vidStartZoom()) * e;
+}
+function drawVid(){
+  if(!vidStream) return;
+  var W = vidCanvas.width, H = vidCanvas.height, v = vidVideo;
+  if(v.videoWidth && v.videoHeight){
+    var vw = v.videoWidth, vh = v.videoHeight, z = vidCurrentZoom();
+    var tr = W / H, sr = vw / vh, sw, sh;
+    if(sr > tr){ sh = vh; sw = vh * tr; } else { sw = vw; sh = vw / tr; }
+    sw /= z; sh /= z;
+    vidCtx.drawImage(v, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, W, H);
+    paintWatermark(vidCtx, W, H);
+    if(vidRecording){
+      var tk = vidTakes[vidTakeIdx];
+      var el = (performance.now() - vidRecStart) / 1000;
+      document.getElementById("vidBar").style.width = Math.min(100, el / tk.dur * 100) + "%";
+      document.getElementById("vidTimer").textContent = el.toFixed(1).replace(".", ",") + "s";
+    }
+  }
+  vidRaf = requestAnimationFrame(drawVid);
+}
+/* ---- música sintetizada (Web Audio): toca no alto-falante E entra no vídeo ---- */
+var AC = null, musMaster = null, musDest = null, musTimer = null, musStep = 0, musNext = 0, noiseBuf = null;
+var MUS_TRACKS = {
+  neon:   {bpm:104, kick:[0,4,8,12], hat:2, bass:[0,3,6,8,11,14], pad:.035, bassVol:.20,
+           prog:[{r:45,m:1},{r:41,m:0},{r:48,m:0},{r:43,m:0}]},
+  urbana: {bpm:112, kick:[0,4,8,12,14], hat:2, bass:[0,0,6,8,10,14], pad:.03, bassVol:.24,
+           prog:[{r:43,m:1},{r:43,m:1},{r:46,m:0},{r:41,m:0}]},
+  suave:  {bpm:82, kick:[0,8], hat:4, bass:[0,8], pad:.075, bassVol:.13,
+           prog:[{r:50,m:1},{r:46,m:0},{r:53,m:0},{r:48,m:0}]}
+};
+function mf(midi){ return 440 * Math.pow(2, (midi - 69) / 12); }
+function ensureAudio(){
+  if(AC) return;
+  var Ctor = window.AudioContext || window.webkitAudioContext;
+  if(!Ctor) return;
+  AC = new Ctor();
+  musMaster = AC.createGain(); musMaster.gain.value = .85;
+  musDest = AC.createMediaStreamDestination();
+  musMaster.connect(AC.destination);
+  musMaster.connect(musDest);
+  noiseBuf = AC.createBuffer(1, AC.sampleRate * .5, AC.sampleRate);
+  var d = noiseBuf.getChannelData(0);
+  for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+function musKick(t, vol){
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(150, t);
+  o.frequency.exponentialRampToValueAtTime(42, t + .22);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + .26);
+  o.connect(g); g.connect(musMaster); o.start(t); o.stop(t + .28);
+}
+function musHat(t, vol){
+  var s = AC.createBufferSource(); s.buffer = noiseBuf;
+  var f = AC.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 7000;
+  var g = AC.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + .045);
+  s.connect(f); f.connect(g); g.connect(musMaster); s.start(t); s.stop(t + .06);
+}
+function musBass(t, midi, dur, vol){
+  var o = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain();
+  o.type = "sawtooth"; o.frequency.value = mf(midi);
+  f.type = "lowpass"; f.frequency.value = 620; f.Q.value = 4;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + .015);
+  g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(f); f.connect(g); g.connect(musMaster); o.start(t); o.stop(t + dur + .05);
+}
+function musPad(t, chord, dur, vol){
+  var tones = [chord.r + 12, chord.r + 12 + (chord.m ? 3 : 4), chord.r + 19];
+  tones.forEach(function(md){
+    var o = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain();
+    o.type = "triangle"; o.frequency.value = mf(md);
+    f.type = "lowpass"; f.frequency.value = 1150;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + dur * .25);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(f); f.connect(g); g.connect(musMaster); o.start(t); o.stop(t + dur + .05);
+  });
+}
+function musSchedule(){
+  var cfg = MUS_TRACKS[document.getElementById("vidTrack").value] || MUS_TRACKS.neon;
+  var stepDur = 60 / cfg.bpm / 4;
+  while(musNext < AC.currentTime + .14){
+    var s = musStep, inBar = s % 16, bar = Math.floor(s / 16) % 4, chord = cfg.prog[bar], t = musNext;
+    if(cfg.kick.indexOf(inBar) >= 0) musKick(t, .9);
+    if(inBar % 4 === cfg.hat) musHat(t, cfg.hat === 4 ? .05 : .11);
+    if(cfg.bass.indexOf(inBar) >= 0) musBass(t, chord.r, stepDur * 1.9, cfg.bassVol);
+    if(inBar === 0) musPad(t, chord, stepDur * 16, cfg.pad);
+    musStep++; musNext += stepDur;
+  }
+}
+function startMusic(){
+  ensureAudio(); if(!AC) return;
+  if(AC.state === "suspended") AC.resume();
+  musStep = 0; musNext = AC.currentTime + .06;
+  if(musTimer) clearInterval(musTimer);
+  musTimer = setInterval(musSchedule, 40);
+}
+function stopMusic(){
+  if(musTimer){ clearInterval(musTimer); musTimer = null; }
+  if(AC && AC.state === "running") AC.suspend();
+}
+/* ---- abrir / fechar a câmera do vídeo ---- */
+document.getElementById("vidStart").addEventListener("click", function(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    vidMsg("Este navegador não liberou a câmera aqui dentro — o vídeo guiado precisa da câmera ao vivo.");
+    return;
+  }
+  if(camStream) stopCam(); /* uma câmera de cada vez */
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}, audio:false}).then(function(s){
+    vidStream = s; vidVideo.srcObject = s;
+    document.getElementById("vidEmpty").style.display = "none";
+    document.getElementById("vidRec").style.display = "flex";
+    document.getElementById("vidStop").disabled = false;
+    document.getElementById("vidStart").disabled = true;
+    if(vidRaf) cancelAnimationFrame(vidRaf);
+    vidRaf = requestAnimationFrame(drawVid);
+    vidMsg("Câmera aberta. Posicione o celular onde a tomada manda e aperte o botão vermelho — o resto é com o app.");
+  }).catch(function(){
+    vidMsg("A câmera não foi liberada. Confira a permissão de câmera do navegador e tente de novo.");
+  });
+});
+function stopVidCam(){
+  if(vidRecording) stopVidRecording();
+  if(vidRaf){ cancelAnimationFrame(vidRaf); vidRaf = null; }
+  if(vidStream){ vidStream.getTracks().forEach(function(t){ t.stop(); }); vidStream = null; }
+  vidVideo.srcObject = null;
+  document.getElementById("vidEmpty").style.display = "";
+  document.getElementById("vidRec").style.display = "none";
+  document.getElementById("vidStop").disabled = true;
+  document.getElementById("vidStart").disabled = false;
+}
+document.getElementById("vidStop").addEventListener("click", stopVidCam);
+/* ---- gravar: contagem, zoom sozinho, música dentro, para sozinho ---- */
+document.getElementById("vidRec").addEventListener("click", function(){
+  if(vidCounting) return;
+  if(vidRecording){ stopVidRecording(); return; }
+  if(!vidStream) return;
+  var tk = vidTakes[vidTakeIdx]; if(!tk) return;
+  vidCounting = true;
+  var countEl = document.getElementById("vidCount");
+  countEl.hidden = false;
+  var n = 3; countEl.textContent = n;
+  var iv = setInterval(function(){
+    n--;
+    if(n <= 0){
+      clearInterval(iv); countEl.hidden = true; vidCounting = false;
+      beginVidRecording(tk);
+    } else countEl.textContent = n;
+  }, 800);
+});
+function beginVidRecording(tk){
+  if(typeof MediaRecorder === "undefined"){
+    vidMsg("Este navegador não grava vídeo aqui dentro (MediaRecorder indisponível).");
+    return;
+  }
+  var canvasStream = vidCanvas.captureStream(30);
+  var tracks = canvasStream.getVideoTracks().slice();
+  if(vidMusicOn){
+    startMusic();
+    if(musDest) tracks = tracks.concat(musDest.stream.getAudioTracks());
+  }
+  var combined = new MediaStream(tracks);
+  var cands = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+  vidMime = "";
+  for(var i = 0; i < cands.length; i++){ try{ if(MediaRecorder.isTypeSupported(cands[i])){ vidMime = cands[i]; break; } }catch(e){} }
+  try{
+    vidRecorder = vidMime ? new MediaRecorder(combined, {mimeType: vidMime, videoBitsPerSecond: 6000000}) : new MediaRecorder(combined);
+  }catch(e){
+    stopMusic();
+    vidMsg("Não consegui iniciar a gravação neste aparelho.");
+    return;
+  }
+  vidExt = vidMime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+  vidChunks = [];
+  vidRecorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) vidChunks.push(ev.data); };
+  vidRecorder.onstop = finishVidRecording;
+  vidRecorder.start(250);
+  vidRecording = true;
+  vidRecStart = performance.now();
+  document.getElementById("vidRec").classList.add("recording");
+  document.getElementById("vidRec").setAttribute("aria-label", "Parar gravação");
+  document.getElementById("vidRecInd").hidden = false;
+  document.getElementById("vidReview").hidden = true;
+  vidMsg("Gravando a tomada " + (vidTakeIdx + 1) + " — não mexa no celular, o zoom e a música estão com o app. Para sozinho em " + tk.dur + "s; tocar no botão para parar antes.");
+  vidStopTimer = setTimeout(function(){ if(vidRecording) stopVidRecording(); }, tk.dur * 1000);
+}
+function stopVidRecording(){
+  if(vidStopTimer){ clearTimeout(vidStopTimer); vidStopTimer = null; }
+  if(vidRecorder && vidRecorder.state !== "inactive"){ try{ vidRecorder.stop(); }catch(e){} }
+}
+function finishVidRecording(){
+  vidRecording = false;
+  stopMusic();
+  document.getElementById("vidRec").classList.remove("recording");
+  document.getElementById("vidRec").setAttribute("aria-label", "Gravar vídeo");
+  document.getElementById("vidRecInd").hidden = true;
+  document.getElementById("vidBar").style.width = "0";
+  if(!vidChunks.length){ vidMsg("A gravação não gerou vídeo — tente de novo."); return; }
+  vidBlob = new Blob(vidChunks, {type: vidMime || "video/webm"});
+  if(vidUrl) URL.revokeObjectURL(vidUrl);
+  vidUrl = URL.createObjectURL(vidBlob);
+  vidName = "video-" + (state.current ? state.current.n.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "carro") + "-tomada-" + (vidTakeIdx + 1) + "." + vidExt;
+  document.getElementById("vidPlayer").src = vidUrl;
+  document.getElementById("vidSaveMsg").textContent = "";
+  var r = document.getElementById("vidReview"); r.hidden = false;
+  r.scrollIntoView({behavior:"smooth", block:"nearest"});
+  vidMsg("Vídeo da tomada " + (vidTakeIdx + 1) + " pronto aqui embaixo — baixe, compartilhe ou parta para a próxima tomada.");
+  toast("Vídeo pronto — revise, baixe ou compartilhe.");
+}
+function vidSaveMsg(msg){ document.getElementById("vidSaveMsg").textContent = msg || ""; }
+function vidFile(){
+  if(!vidBlob) return null;
+  var file = null;
+  try{ file = new File([vidBlob], vidName || ("video-tomada-" + (vidTakeIdx + 1) + "." + vidExt), {type: vidBlob.type}); }catch(e){}
+  return file;
+}
+function vidCanShareFile(file){
+  return !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]}));
+}
+/* Baixar vídeo: no iPhone/Safari o link de download é ignorado (só abre o
+   player), então o caminho que salva de verdade é a folha de compartilhar
+   com o ARQUIVO — lá o usuário toca em “Salvar Vídeo” e ele vai pro Fotos.
+   Onde compartilhar arquivo não existe (desktop/Android), cai no download
+   normal pelo link. Feedback fica visível no botão e na linha de status. */
+document.getElementById("vidDownload").addEventListener("click", function(){
+  if(!vidBlob || !vidUrl) return;
+  var btn = this;
+  var file = vidFile();
+  if(vidCanShareFile(file)){
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = "Abrindo as opções de salvar…";
+    vidSaveMsg("Na janela que abriu, toque em “Salvar Vídeo” — o vídeo vai direto para o app Fotos do iPhone.");
+    navigator.share({files:[file], title:"Vídeo do carro"}).then(function(){
+      vidSaveMsg("Pronto: se você tocou em “Salvar Vídeo”, o vídeo já está no app Fotos. Confira lá.");
+      toast("Vídeo salvo pelo compartilhar — confira no Fotos.");
+    }).catch(function(err){
+      if(err && err.name === "AbortError"){
+        vidSaveMsg("Você fechou a janela sem salvar. Toque em “Baixar vídeo” de novo e escolha “Salvar Vídeo”.");
+      } else {
+        vidSaveMsg("O compartilhar não abriu — tentando baixar pelo link…");
+        vidFallbackDownload();
+      }
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  } else {
+    vidFallbackDownload();
+  }
+});
+function vidFallbackDownload(){
+  var a = document.createElement("a");
+  a.href = vidUrl;
+  a.download = vidName || ("video-tomada-" + (vidTakeIdx + 1) + "." + vidExt);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  vidSaveMsg("Download iniciado: o vídeo (" + (vidExt === "mp4" ? "MP4" : vidExt.toUpperCase()) + ") está baixando. Se ele só abrir no player, use o botão Compartilhar aqui do lado e escolha salvar o vídeo.");
+}
+document.getElementById("vidShare").addEventListener("click", function(){
+  if(!vidBlob) return;
+  var file = vidFile();
+  if(vidCanShareFile(file)){
+    navigator.share({files:[file], title:"Vídeo do carro"}).catch(function(){});
+  } else {
+    toast("Este aparelho não compartilha o vídeo direto daqui — toque em “Baixar vídeo” para salvar.");
+  }
+});
+document.getElementById("vidAgain").addEventListener("click", function(){
+  document.getElementById("vidReview").hidden = true;
+  document.getElementById("vidStage").scrollIntoView({behavior:"smooth", block:"center"});
+});
+document.getElementById("vidNext").addEventListener("click", function(){
+  document.getElementById("vidReview").hidden = true;
+  var next = (vidTakeIdx + 1) % vidTakes.length;
+  selectVidTake(next);
+  document.getElementById("vidStage").scrollIntoView({behavior:"smooth", block:"center"});
+  if(next === 0) toast("Você fechou as 5 tomadas — sequência do reel completa.");
+});
+
+/* ============ NÍVEL — bolha / horizonte nas duas câmeras ============
+   Usa o sensor de inclinação do celular (deviceorientation). A linha branca
+   segue o horizonte real, a tracejada é a referência da tela; quando alinham
+   (até 1,5°) tudo fica verde e o aviso mostra “Nivelado”. É só guia visual
+   sobre a prévia (DOM), por isso não é desenhado na foto nem no canvas do
+   vídeo — não sai no arquivo final. */
+var levelOn = true;
+var levelSmooth = null;
+var levelSeen = false;
+var levelEls = [
+  {root: document.getElementById("levelPhoto"), active: function(){ return !!camStream; }},
+  {root: document.getElementById("levelVid"), active: function(){ return !!vidStream; }}
+];
+levelEls.forEach(function(cfg){
+  if(cfg.root){
+    cfg.line = cfg.root.querySelector(".level-line");
+    cfg.bubble = cfg.root.querySelector(".level-bubble");
+    cfg.badge = cfg.root.querySelector(".level-badge");
+  }
+});
+function fmtLevelDeg(v){
+  return Math.abs(v).toFixed(1).replace(".", ",") + "°";
+}
+function renderLevel(){
+  var isLevel = levelSmooth !== null && Math.abs(levelSmooth) <= 1.5;
+  levelEls.forEach(function(cfg){
+    if(!cfg.root) return;
+    var show = levelOn && cfg.active();
+    cfg.root.classList.toggle("on", !!show);
+    cfg.root.classList.toggle("is-level", !!show && isLevel);
+    cfg.root.setAttribute("aria-hidden", show ? "false" : "true");
+    if(!show) return;
+    if(levelSmooth === null){
+      if(cfg.line) cfg.line.style.transform = "rotate(0deg)";
+      if(cfg.bubble) cfg.bubble.style.transform = "translate(0px, 0px)";
+      if(cfg.badge) cfg.badge.textContent = levelSeen ? "Nível — segurando…" : "Nível — aguardando sensor";
+      return;
+    }
+    var clamped = Math.max(-45, Math.min(45, levelSmooth));
+    if(cfg.line) cfg.line.style.transform = "rotate(" + (-clamped) + "deg)";
+    var bx = Math.max(-19, Math.min(19, levelSmooth * 1.9));
+    if(cfg.bubble) cfg.bubble.style.transform = "translate(" + bx + "px, 0px)";
+    if(cfg.badge) cfg.badge.textContent = isLevel ? "Nivelado · " + fmtLevelDeg(levelSmooth) : fmtLevelDeg(levelSmooth) + (levelSmooth > 0 ? " — incline para a esquerda" : " — incline para a direita");
+  });
+  var txt;
+  if(!levelOn) txt = "Nível desligado.";
+  else if(levelSmooth === null) txt = "Abra a câmera e incline o celular até a linha ficar verde.";
+  else if(isLevel) txt = "Nivelado · " + fmtLevelDeg(levelSmooth) + " — pode fotografar/gravar.";
+  else txt = fmtLevelDeg(levelSmooth) + " de inclinação — ajuste até ficar verde.";
+  document.querySelectorAll(".level-readout").forEach(function(el){ el.textContent = txt; });
+}
+function computeLevelRoll(e){
+  if(!e || (e.gamma === null && e.beta === null)) return null;
+  var o = 0;
+  if(window.screen && window.screen.orientation && typeof window.screen.orientation.angle === "number") o = window.screen.orientation.angle;
+  else if(typeof window.orientation === "number") o = window.orientation;
+  o = ((o % 360) + 360) % 360;
+  var roll;
+  if(o === 90) roll = e.beta;
+  else if(o === 270) roll = -e.beta;
+  else if(o === 180) roll = -e.gamma;
+  else roll = e.gamma;
+  if(roll === null || typeof roll !== "number" || isNaN(roll)) return null;
+  if(roll > 90) roll = 180 - roll;
+  if(roll < -90) roll = -180 - roll;
+  return roll;
+}
+function onLevelOrientation(e){
+  var roll = computeLevelRoll(e);
+  if(roll === null) return;
+  levelSeen = true;
+  levelSmooth = (levelSmooth === null) ? roll : (levelSmooth * 0.72 + roll * 0.28);
+  renderLevel();
+}
+var levelListening = false;
+function startLevelListening(){
+  if(levelListening) return;
+  window.addEventListener("deviceorientation", onLevelOrientation, true);
+  levelListening = true;
+}
+function levelNeedsPermission(){
+  return typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function";
+}
+function syncLevelPermButtons(){
+  var need = levelNeedsPermission() && !levelListening;
+  document.querySelectorAll(".level-perm").forEach(function(b){ b.hidden = !need; });
+}
+function requestLevelPermission(){
+  if(!levelNeedsPermission()){ startLevelListening(); syncLevelPermButtons(); renderLevel(); return; }
+  DeviceOrientationEvent.requestPermission().then(function(res){
+    if(res === "granted"){ startLevelListening(); }
+    syncLevelPermButtons();
+    renderLevel();
+    if(res !== "granted") toast("Sem permissão do sensor, o nível não consegue medir a inclinação.");
+  }).catch(function(){
+    syncLevelPermButtons();
+    toast("Não consegui liberar o sensor de nível neste aparelho.");
+  });
+}
+document.querySelectorAll(".level-perm").forEach(function(b){
+  b.addEventListener("click", requestLevelPermission);
+});
+document.querySelectorAll(".level-toggle").forEach(function(b){
+  b.addEventListener("click", function(){
+    levelOn = !levelOn;
+    document.querySelectorAll(".level-toggle").forEach(function(x){
+      x.setAttribute("aria-pressed", levelOn ? "true" : "false");
+      x.textContent = levelOn ? "Ligado" : "Desligado";
+    });
+    if(levelOn && levelNeedsPermission() && !levelListening) syncLevelPermButtons();
+    renderLevel();
+  });
+});
+if(!levelNeedsPermission()) startLevelListening();
+syncLevelPermButtons();
+setInterval(renderLevel, 400);
+renderLevel();
+
+renderChips();
+renderList();
+</script>
+</body>
+</html>
